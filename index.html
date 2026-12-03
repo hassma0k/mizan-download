@@ -1,0 +1,708 @@
+<title>Mizan POS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="برنامج كاشير ومحاسبة لويندوز يعمل بدون إنترنت، يدعم الفوترة الإلكترونية (فاتورة) بمرحلتيها، للمغاسل والمطاعم والبقالات والمحلات. اشتراك واحد بـ599 ريال بالسنة. جرّب 14 يوم مجاناً.">
+<link rel="icon" type="image/png" href="img/mizan-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout concept: a shop counter — hero pairs the promise with a live thermal receipt; sections read like the till's own workflow. */
+:root {
+  --teal: #0F5E59; --teal-deep: #0A3F3C; --mint: #E3F1EF; --gold: #F2A900; --gold-soft: #FFF4D6;
+  --ink: #10212B; --slate: #4F5F67; --paper: #F5F8F7; --surface: #FFFFFF; --line: #D6E2DF;
+  --ok: #1E9E5A; --receipt: #FFFFFF; --receipt-ink: #1A1A1A;
+  --display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --teal: #3FB3A8; --teal-deep: #0B2523; --mint: #12302E; --gold: #F5B82E; --gold-soft: #2E2611;
+    --ink: #E6EFED; --slate: #A6B8B4; --paper: #0C1716; --surface: #122221; --line: #22403D;
+    --ok: #3CCB7F; --receipt: #F4F4F1; --receipt-ink: #161616; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --teal: #3FB3A8; --teal-deep: #0B2523; --mint: #12302E; --gold: #F5B82E; --gold-soft: #2E2611;
+  --ink: #E6EFED; --slate: #A6B8B4; --paper: #0C1716; --surface: #122221; --line: #22403D;
+  --ok: #3CCB7F; --receipt: #F4F4F1; --receipt-ink: #161616; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; overflow-x: clip; }
+html[lang="ar"] [data-l="en"], html[lang="en"] [data-l="ar"] { display: none !important; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 22px; }
+.brand svg { width: 40px; height: 40px; flex: none; }
+nav.links { display: flex; gap: 22px; margin-inline-start: 12px; }
+nav.links a { text-decoration: none; color: var(--slate); font-weight: 500; font-size: 15px; }
+nav.links a:hover { color: var(--teal); }
+.top .spacer { flex: 1; }
+.lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 600 14px var(--body); cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: 12px; font: 600 16px var(--body); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--teal); color: #fff; }
+:root[data-theme="dark"] .btn-primary { color: #04201E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: #04201E; } }
+.btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn-gold { background: var(--gold); color: #2B1E00; }
+
+/* Wave 25 banner */
+.wave { background: var(--gold-soft); border-bottom: 1px solid var(--line); font-size: 15px; }
+.wave .wrap { padding-block: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.wave b { font-family: var(--display); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 64px 56px; }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.01em; }
+.hero h1 em { font-style: normal; color: var(--teal); }
+.hero .lead { margin-top: 18px; font-size: 19px; color: var(--slate); max-width: 34em; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; padding: 0; list-style: none; font-size: 15px; color: var(--slate); }
+.trust li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-inline-end: 6px; }
+
+/* Thermal receipt */
+.receipt-stage { display: flex; justify-content: center; }
+.receipt { position: relative; width: min(340px, 100%); background: var(--receipt); color: var(--receipt-ink); font-family: var(--body); font-size: 13.5px; line-height: 1.55; padding: 22px 22px 34px; border-radius: 6px 6px 0 0; box-shadow: 0 30px 60px -30px rgba(10, 63, 60, .45), 0 2px 0 rgba(0,0,0,.04); transform: rotate(-1.5deg); direction: rtl; }
+html[lang="en"] .receipt { transform: rotate(1.5deg); }
+.receipt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: linear-gradient(135deg, var(--receipt) 6px, transparent 0) 0 0 / 12px 12px repeat-x, linear-gradient(-135deg, var(--receipt) 6px, transparent 0) 0 0 / 12px 12px repeat-x; }
+.receipt .shop { text-align: center; font: 700 18px var(--display); }
+.receipt .meta { text-align: center; font-size: 12px; color: #555; }
+.receipt .title { margin: 12px 0 8px; text-align: center; background: #111; color: #fff; font-weight: 700; padding: 4px 0; border-radius: 3px; font-size: 13px; }
+.receipt .row { display: flex; justify-content: space-between; gap: 10px; }
+.receipt .row .num { font-family: var(--mono); font-size: 13px; }
+.receipt hr { border: 0; border-top: 1px dashed #999; margin: 8px 0; }
+.receipt .total { font: 700 17px var(--display); }
+.receipt .qr { display: grid; place-items: center; margin-top: 12px; }
+.receipt .qr svg { width: 96px; height: 96px; }
+.receipt .foot { text-align: center; font-size: 11.5px; color: #555; margin-top: 8px; }
+.stamp { position: absolute; top: 16px; inset-inline-start: -18px; background: var(--gold); color: #2B1E00; font: 700 12px var(--display); padding: 6px 10px; border-radius: 999px; transform: rotate(-8deg); box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); }
+
+/* Sections */
+section.block { padding-block: 72px; }
+section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.eyebrow { font: 600 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.block h2 { font-size: clamp(28px, 3.4vw, 40px); margin-top: 8px; }
+.block .intro { margin-top: 12px; color: var(--slate); max-width: 40em; }
+
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+section.alt .feature { background: var(--paper); }
+.feature .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--mint); color: var(--teal); display: grid; place-items: center; }
+.feature .ico svg { width: 24px; height: 24px; }
+.feature h3 { font-size: 19px; }
+.feature p { color: var(--slate); font-size: 15.5px; }
+
+.sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.sector { border-radius: var(--radius); padding: 26px; background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.sector h3 { font-size: 22px; display: flex; align-items: center; gap: 10px; }
+.sector h3 span.tag { font: 600 12px var(--body); background: var(--mint); color: var(--teal); padding: 2px 10px; border-radius: 999px; }
+.sector ul { margin: 0; padding-inline-start: 20px; color: var(--slate); }
+.sector .line { font-family: var(--display); font-weight: 600; color: var(--teal); }
+
+.zatca { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; margin-top: 32px; }
+.zatca ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.zatca ol li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.zatca ol li b { font-family: var(--display); display: block; margin-bottom: 4px; }
+.qr-tags { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.qr-tags h3 { font-size: 18px; margin-bottom: 10px; }
+.qr-tags table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.qr-tags td { padding: 7px 4px; border-top: 1px solid var(--line); }
+.qr-tags td.n { font-family: var(--mono); color: var(--teal); width: 2.5em; }
+.note { margin-top: 16px; font-size: 14.5px; color: var(--slate); background: var(--mint); border-radius: 10px; padding: 12px 14px; }
+
+/* Business types */
+.types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
+.type { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.type .ico { width: 48px; height: 48px; border-radius: 50%; background: var(--mint); color: var(--teal); display: grid; place-items: center; }
+.type .ico svg { width: 24px; height: 24px; }
+.type h3 { font-size: 16px; }
+.type p { font-size: 14px; color: var(--slate); line-height: 1.45; }
+.also { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 18px; color: var(--slate); font-size: 15px; }
+.also span.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; color: var(--ink); font-size: 14px; }
+
+/* Screenshots gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+.shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.shot.big { grid-column: span 2; grid-row: span 2; }
+.shot.big img { flex: 1; aspect-ratio: auto; min-height: 0; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 692; object-fit: cover; object-position: top; background: #EEF2F1; border-bottom: 1px solid var(--line); }
+.shot figcaption { padding: 12px 16px 14px; font-size: 14.5px; color: var(--slate); line-height: 1.5; }
+.shot figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 16px; font-weight: 600; }
+.gallery-note { margin-top: 14px; font-size: 13.5px; color: var(--slate); }
+
+/* Pricing */
+.billing { display: inline-flex; margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.billing button { border: 0; background: transparent; color: var(--slate); font: 600 15px var(--body); padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+.billing button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; max-width: 920px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.plan.pro { border: 2px solid var(--teal); }
+.plan .badge { position: absolute; top: -13px; inset-inline-start: 24px; background: var(--gold); color: #2B1E00; font: 700 12px var(--display); padding: 4px 12px; border-radius: 999px; }
+.plan h3 { font-size: 24px; }
+.plan .who { color: var(--slate); font-size: 15px; }
+.price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price .amt { font: 700 44px var(--display); }
+.price .per { color: var(--slate); }
+.price .was { text-decoration: line-through; color: var(--slate); font-size: 16px; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15.5px; }
+.plan ul li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-inline-end: 8px; }
+.addons { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; max-width: 920px; color: var(--slate); font-size: 15.5px; }
+.addons div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-block: 8px; }
+.addons b { color: var(--ink); }
+.launch { margin-top: 22px; max-width: 920px; background: var(--gold-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+
+/* FAQ */
+.faq { margin-top: 28px; display: grid; gap: 10px; max-width: 880px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; }
+.faq summary { cursor: pointer; font: 600 17px var(--display); padding-block: 14px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--teal); font-size: 22px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding-bottom: 16px; color: var(--slate); }
+
+/* Closing + footer */
+.closing { background: var(--teal-deep); color: #EAF4F2; }
+.closing .wrap { padding-block: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.closing h2 { font-size: clamp(28px, 3.6vw, 40px); }
+.closing p { color: #BFD8D4; margin-top: 8px; max-width: 36em; }
+.qr-mini { display: flex; align-items: center; gap: 12px; color: #BFD8D4; font-size: 14px; }
+.qr-mini img { width: 112px; height: 112px; background: #fff; padding: 8px; border-radius: 12px; }
+footer { padding-block: 36px; color: var(--slate); font-size: 14.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { color: var(--teal); }
+
+/* Download & buy */
+#download { background: var(--surface); }
+.buy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 32px; align-items: start; }
+.buy-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.buy-card .step { position: absolute; top: -14px; inset-inline-start: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 700 15px var(--display); }
+.buy-card h3 { font-size: 20px; }
+.buy-card .tiny { font-size: 13.5px; color: var(--slate); }
+.pay-methods { display: flex; flex-wrap: wrap; gap: 8px; }
+.pay-methods span { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 4px 10px; font: 600 13px var(--body); }
+#reqForm { display: grid; gap: 8px; }
+#reqForm label { font: 600 13.5px var(--body); color: var(--slate); }
+#reqForm input, #reqForm select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 15px var(--body); background: var(--surface); color: var(--ink); }
+#reqForm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-error { color: #C8423B; font-weight: 600; font-size: 14px; }
+.req-out pre { white-space: pre-wrap; background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; font: 13.5px var(--body); max-height: 220px; overflow: auto; }
+.req-out .ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 980px) {
+  .buy-grid { grid-template-columns: 1fr; }
+  .hero .wrap, .zatca { grid-template-columns: 1fr; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shot.big { grid-row: auto; }
+  .shot.big img { aspect-ratio: 1200 / 692; }
+  nav.links { display: none; }
+}
+@media (max-width: 640px) {
+  .features, .sectors, .plans, .addons, .gallery { grid-template-columns: 1fr; }
+  .receipt { width: min(320px, calc(100% - 28px)); }
+  .shot.big { grid-column: auto; grid-row: auto; }
+  .shot.big img { aspect-ratio: 1200 / 692; }
+  .qr-mini { display: none; }
+  .types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hero .wrap { padding-block: 40px; }
+  .top .btn-primary { display: none; }
+  section.block { padding-block: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .receipt { transform: none !important; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tileg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F5E59"/><stop offset="1" stop-color="#0A3F3C"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="url(#tileg)"/>
+      <path d="M17.5 12.5h29v26.5l-2.4 1.4-2.4-1.4-2.4 1.4-2.4-1.4-2.4 1.4-2.4-1.4-2.4 1.4-2.4-1.4-2.4 1.4-2.4-1.4-2.4 1.4z" fill="#fff" transform="translate(0 3) scale(1 1.25) translate(0 -5)"/>
+      <path d="M22 20h20M22 25h14M22 30h20" stroke="#A0C4C0" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22 36h13" stroke="#0F5E59" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="46" cy="45" r="11" fill="#0A3F3C"/><circle cx="46" cy="45" r="9.5" fill="#F2A900"/>
+      <path d="M41.5 45.2l3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mizan">
+      <svg><use href="#logo"/></svg>
+      <span><span data-l="ar">ميزان</span><span data-l="en">Mizan</span></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features"><span data-l="ar">المميزات</span><span data-l="en">Features</span></a>
+      <a href="#types"><span data-l="ar">الأنشطة</span><span data-l="en">Businesses</span></a>
+      <a href="#screens"><span data-l="ar">صور البرنامج</span><span data-l="en">Screenshots</span></a>
+      <a href="#zatca"><span data-l="ar">الفوترة الإلكترونية</span><span data-l="en">E-invoicing</span></a>
+      <a href="#pricing"><span data-l="ar">الأسعار</span><span data-l="en">Pricing</span></a>
+      <a href="#download"><span data-l="ar">اشترك</span><span data-l="en">Buy</span></a>
+      <a href="#faq"><span data-l="ar">الأسئلة</span><span data-l="en">FAQ</span></a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span data-l="ar">English</span><span data-l="en">العربية</span></button>
+    <a class="btn btn-primary" href="#download"><span data-l="ar">جرّب مجاناً</span><span data-l="en">Free trial</span></a>
+  </div>
+</header>
+
+<div class="wave" id="top">
+  <div class="wrap">
+    <b><span data-l="ar">الموجة 25:</span><span data-l="en">Wave 25:</span></b>
+    <span data-l="ar">إذا تجاوزت إيراداتك الخاضعة للضريبة <span class="num">187,500</span> ريال في أي سنة من 2022 إلى 2025، فالهيئة تطلب الربط مع منصة «فاتورة» بحلول <span class="num">1</span> فبراير 2027.</span>
+    <span data-l="en">if your VAT-subject revenue exceeded SAR <span class="num">187,500</span> in any year from 2022 to 2025, ZATCA requires you to integrate with Fatoora by 1 February 2027.</span>
+    <a href="#zatca"><span data-l="ar">تحقق من جاهزيتك ←</span><span data-l="en">Check your readiness →</span></a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>
+        <span data-l="ar">بِع بدون إنترنت.<br><em>وفواتيرك جاهزة لـ«فاتورة».</em></span>
+        <span data-l="en">Keep selling without internet.<br><em>Stay ready for Fatoora.</em></span>
+      </h1>
+      <p class="lead">
+        <span data-l="ar">ميزان برنامج كاشير ومحاسبة لويندوز للبقالات والمغاسل والمطاعم والمحلات في السعودية. يدعم الفوترة الإلكترونية بمرحلتيها، ويطبع إيصالاً عربياً واضحاً، ويحمي درجك من الضياع. اشتراك سنوي واحد بـ599 ريال يشمل البرنامج والتحديثات والدعم ودليل الاستخدام.</span>
+        <span data-l="en">Mizan is a Windows POS and accounting app built for Saudi groceries, laundries, restaurants and shops. It supports ZATCA e-invoicing Phase 1 and Phase 2, prints clear Arabic receipts and keeps your cash drawer honest. One yearly plan of SAR 599 covers the app, updates, support and the user guide.</span>
+      </p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#download"><span data-l="ar">جرّب مجاناً 14 يوم</span><span data-l="en">Start your 14-day free trial</span></a>
+        <a class="btn btn-ghost" href="#contact"><span data-l="ar">كلّمنا على واتساب</span><span data-l="en">Chat with us on WhatsApp</span></a>
+      </div>
+      <ul class="trust">
+        <li><span data-l="ar">يشتغل بدون إنترنت</span><span data-l="en">Works offline</span></li>
+        <li><span data-l="ar">يدعم المرحلة الأولى والثانية</span><span data-l="en">Supports ZATCA Phase 1 &amp; 2</span></li>
+        <li><span data-l="ar">بياناتك على جهازك</span><span data-l="en">Your data stays on your PC</span></li>
+        <li><span data-l="ar">عربي وإنجليزي</span><span data-l="en">Arabic &amp; English</span></li>
+      </ul>
+    </div>
+
+    <div class="receipt-stage" aria-label="Sample receipt">
+      <div class="receipt">
+        <span class="stamp"><span data-l="ar">بدون إنترنت ✓</span><span data-l="en">Offline ✓</span></span>
+        <div class="shop">بقالة النخيل</div>
+        <div class="meta">الرقم الضريبي <span class="num">310122393500003</span></div>
+        <div class="meta">الرياض · حي العليا</div>
+        <div class="title">فاتورة ضريبية مبسطة · Simplified Tax Invoice</div>
+        <div class="row"><span>رقم الفاتورة</span><span class="num">INV-001042</span></div>
+        <div class="row"><span>التاريخ</span><span class="num">2026-12-02 19:41</span></div>
+        <hr>
+        <div class="row"><span>حليب طازج 1 لتر × 2</span><span class="num">13.00</span></div>
+        <div class="row"><span>خبز تميس × 3</span><span class="num">6.00</span></div>
+        <div class="row"><span>طماطم 1.245 كجم</span><span class="num">7.45</span></div>
+        <div class="row"><span>مياه (كرتون 40)</span><span class="num">19.50</span></div>
+        <hr>
+        <div class="row"><span>المجموع قبل الضريبة</span><span class="num">39.96</span></div>
+        <div class="row"><span>ضريبة القيمة المضافة 15%</span><span class="num">5.99</span></div>
+        <div class="row total"><span>الإجمالي</span><span class="num">SAR 45.95</span></div>
+        <div class="row"><span>نقداً</span><span class="num">50.00</span></div>
+        <div class="row"><span>الباقي</span><span class="num">4.05</span></div>
+        <div class="qr" aria-hidden="true"><svg viewBox="0 0 29 29" id="qr"></svg></div>
+        <div class="foot">شكراً لزيارتكم · Thank you</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="features">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">المميزات</span><span data-l="en">Features</span></div>
+    <h2><span data-l="ar">كل اللي يحتاجه المحل، على جهاز واحد.</span><span data-l="en">Everything a shop needs, on one PC.</span></h2>
+    <div class="features">
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18"/></svg></div>
+        <h3><span data-l="ar">البيع ما يوقف أبداً</span><span data-l="en">Your till never stops</span></h3>
+        <p><span data-l="ar">النت فصل؟ الكاشير شغّال. ميزان يحفظ الفواتير ويرسلها لـ«فاتورة» أول ما يرجع الاتصال، ضمن مهلة 24 ساعة.</span><span data-l="en">Internet down? Keep selling. Mizan queues invoices and reports them to Fatoora once you're back online, inside the 24-hour window.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg></div>
+        <h3><span data-l="ar">فوترة إلكترونية بدون صداع</span><span data-l="en">E-invoicing without the headache</span></h3>
+        <p><span data-l="ar">المرحلة الأولى والثانية، مع إشعارات الدائن والمرتجعات، مصمم وفق المواصفات المنشورة من الهيئة.</span><span data-l="en">Phase 1 and Phase 2, including credit notes for returns, built to ZATCA's published specifications.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-2"/><rect x="6" y="14" width="12" height="7"/></svg></div>
+        <h3><span data-l="ar">إيصال عربي واضح</span><span data-l="en">Crisp Arabic receipts</span></h3>
+        <p><span data-l="ar">نطبع الإيصال كصورة، فالحروف العربية ما تتقطع ولا تنعكس على أي طابعة حرارية.</span><span data-l="en">Receipts print as images, so Arabic never breaks or reverses on any thermal printer.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg></div>
+        <h3><span data-l="ar">درجك محمي</span><span data-l="en">Stop cash leakage</span></h3>
+        <p><span data-l="ar">إغلاق وردية أعمى، ورقم سري للمدير للخصم والإلغاء والمرتجع، وسجل تدقيق كامل.</span><span data-l="en">Blind shift close, manager PIN for discounts, voids and refunds, and a full audit log.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3><span data-l="ar">محاسبة حقيقية</span><span data-l="en">Real accounting</span></h3>
+        <p><span data-l="ar">قيد مزدوج تلقائي، وتقرير إقرار ضريبة القيمة المضافة، وتقارير PDF وExcel بضغطة.</span><span data-l="en">Automatic double-entry, a VAT return report and PDF/Excel reports in one click.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg></div>
+        <h3><span data-l="ar">بياناتك في أمان</span><span data-l="en">Your data is safe</span></h3>
+        <p><span data-l="ar">نسخ احتياطي تلقائي ومشفّر، واسترجاع كامل حتى بعد إعادة تثبيت الويندوز أو تغيير الجهاز.</span><span data-l="en">Automatic encrypted backups, with full restore after a Windows reinstall or a new PC.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg></div>
+        <h3><span data-l="ar">باركود الميزان والوحدات</span><span data-l="en">Scale barcodes &amp; units</span></h3>
+        <p><span data-l="ar">يقرأ باركود الميزان، ويبيع بالحبة والعلبة والكرتون بأسعار مختلفة لنفس الصنف.</span><span data-l="en">Reads scale barcodes and sells by piece, pack or carton, each at its own price.</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/></svg></div>
+        <h3><span data-l="ar">بدون رسوم لكل مستخدم</span><span data-l="en">No per-user fees</span></h3>
+        <p><span data-l="ar">اشتراك سنوي واحد بسعر واضح. أضف كاشيرات وموظفين بدون أي رسوم إضافية.</span><span data-l="en">One clear yearly price. Add cashiers and staff at no extra cost.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="types">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">لأي نشاط</span><span data-l="en">For your trade</span></div>
+    <h2><span data-l="ar">برنامج واحد، مفصّل على نشاطك.</span><span data-l="en">One app, shaped around your business.</span></h2>
+    <p class="intro"><span data-l="ar">من أول تشغيل تختار نشاطك، وميزان يجهّز لك شاشة البيع والأمثلة والمميزات اللي تحتاجها. نفس البرنامج ونفس السعر لكل الأنشطة.</span><span data-l="en">Pick your business on first run and Mizan sets up the sell screen, sample items and the features you need. Same app, same price, for every trade.</span></p>
+    <div class="types">
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2M15.5 6.5h.01M10 13.5c1-.8 3-.8 4 0"/></svg></div><h3><span data-l="ar">مغاسل الملابس</span><span data-l="en">Laundries</span></h3><p><span data-l="ar">تذكرة ورقم رف، وتذكير واتساب</span><span data-l="en">Tickets, racks, WhatsApp reminders</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/></svg></div><h3><span data-l="ar">المطاعم</span><span data-l="en">Restaurants</span></h3><p><span data-l="ar">طاولات وشاشة مطبخ، وجاهز وهنقرستيشن</span><span data-l="en">Tables, kitchen screen, Jahez &amp; HungerStation</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v3M12 3.5v3"/></svg></div><h3><span data-l="ar">كافيهات وعصائر وحلويات</span><span data-l="en">Cafés, juice &amp; desserts</span></h3><p><span data-l="ar">أحجام وإضافات بسعرها</span><span data-l="en">Sizes and add-ons with prices</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5h9.5a3 3 0 0 1 3 3v1.5M3.5 7.5v6M8 10.5V6.5h3.5M9.75 6.5V4.5M7.5 4.5h4.5"/><path d="M18 19.5a2 2 0 0 1-4 0c0-1.3 2-3.6 2-3.6s2 2.3 2 3.6z"/></svg></div><h3><span data-l="ar">مواد صحية وسباكة</span><span data-l="en">Sanitary ware</span></h3><p><span data-l="ar">عروض أسعار، وأسعار المقاولين</span><span data-l="en">Quotations, contractor prices</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M3.5 12.5h17"/></svg></div><h3><span data-l="ar">زينة وإكسسوارات السيارات</span><span data-l="en">Car accessories</span></h3><p><span data-l="ar">رقم اللوحة على الفاتورة</span><span data-l="en">Plate number on the invoice</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.5h10.8l2.2-8H6.2"/></svg></div><h3><span data-l="ar">بقالات وتموينات</span><span data-l="en">Groceries</span></h3><p><span data-l="ar">باركود، ملصقات الميزان، حبة وكرتون</span><span data-l="en">Barcodes, scale labels, packs &amp; cartons</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8.2L20 19M8.3 15.8L20 5"/></svg></div><h3><span data-l="ar">حلاقة وصالونات</span><span data-l="en">Barbers &amp; salons</span></h3><p><span data-l="ar">الموظف لكل خدمة، والمبيعات حسب الموظف</span><span data-l="en">Staff per service, sales by staff</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.7-2 2.8-4 2.8S8.5 4.7 8 3z"/></svg></div><h3><span data-l="ar">ملابس وعبايات</span><span data-l="en">Clothing &amp; abayas</span></h3><p><span data-l="ar">مقاسات وألوان، ولكل نوع باركوده</span><span data-l="en">Sizes and colours, each with a barcode</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></div><h3><span data-l="ar">جوالات وإلكترونيات</span><span data-l="en">Mobiles &amp; electronics</span></h3><p><span data-l="ar">IMEI والضمان على الإيصال</span><span data-l="en">IMEI and warranty on the receipt</span></p></article>
+      <article class="type"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="12" rx="3"/><path d="M9 9V6h6v3M10.5 6V3.5h3V6M9 14.5h6"/></svg></div><h3><span data-l="ar">عطور وعود</span><span data-l="en">Perfume &amp; oud</span></h3><p><span data-l="ar">بالتولة والجرام، وأحجام العبوات</span><span data-l="en">By tola or gram, and bottle sizes</span></p></article>
+    </div>
+    <div class="also"><b><span data-l="ar">ويناسب أيضاً:</span><span data-l="en">Also a fit for:</span></b>
+      <span class="chip"><span data-l="ar">المخابز</span><span data-l="en">Bakeries</span></span>
+      <span class="chip"><span data-l="ar">الخياطة</span><span data-l="en">Tailoring</span></span>
+      <span class="chip"><span data-l="ar">قطع الغيار</span><span data-l="en">Auto parts</span></span>
+      <span class="chip"><span data-l="ar">المحلات الصغيرة</span><span data-l="en">Small shops</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="screens">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">صور من البرنامج</span><span data-l="en">Real screenshots</span></div>
+    <h2><span data-l="ar">شوف ميزان قبل ما تحمّله.</span><span data-l="en">See Mizan before you download it.</span></h2>
+    <p class="intro"><span data-l="ar">صور حقيقية من البرنامج، بالعربي أو بالإنجليزي حسب لغة الصفحة.</span><span data-l="en">Real screens from the app, in Arabic or English to match this page.</span></p>
+    <div class="gallery">
+      <figure class="shot big"><img data-l="ar" src="img/sell-grocery-ar.webp" width="1200" height="692" loading="lazy" alt="شاشة البيع في ميزان"><img data-l="en" src="img/sell-grocery-en.webp" width="1200" height="692" loading="lazy" alt="Mizan sell screen"><figcaption><b><span data-l="ar">شاشة البيع</span><span data-l="en">Sell screen</span></b><span data-l="ar">باركود، وحبة وكرتون، ووزن من الميزان، والإجمالي شامل الضريبة.</span><span data-l="en">Barcodes, pieces and cartons, weighed items, and the total with VAT.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/laundry-intake-ar.webp" width="1200" height="692" loading="lazy" alt="استلام طلب مغسلة"><img data-l="en" src="img/laundry-intake-en.webp" width="1200" height="692" loading="lazy" alt="Laundry intake"><figcaption><b><span data-l="ar">المغاسل</span><span data-l="en">Laundry</span></b><span data-l="ar">استلام الطلب بالقطعة والخدمة في أقل من دقيقة.</span><span data-l="en">Take an order by item and service in under a minute.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/rest-delivery-ar.webp" width="1200" height="692" loading="lazy" alt="طلب توصيل في مطعم"><img data-l="en" src="img/rest-delivery-en.webp" width="1200" height="692" loading="lazy" alt="Restaurant delivery order"><figcaption><b><span data-l="ar">المطاعم</span><span data-l="en">Restaurants</span></b><span data-l="ar">محلي وسفري وتوصيل، وأسعار جاهز وهنقرستيشن.</span><span data-l="en">Dine-in, takeaway and delivery, with Jahez and HungerStation prices.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/rest-kitchen-ar.webp" width="1200" height="692" loading="lazy" alt="شاشة المطبخ"><img data-l="en" src="img/rest-kitchen-en.webp" width="1200" height="692" loading="lazy" alt="Kitchen screen"><figcaption><b><span data-l="ar">شاشة المطبخ</span><span data-l="en">Kitchen screen</span></b><span data-l="ar">الطلبات توصل المطبخ أول بأول.</span><span data-l="en">Orders reach the kitchen as they're placed.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/biz-variants-ar.webp" width="1200" height="692" loading="lazy" alt="اختيار المقاس واللون"><img data-l="en" src="img/biz-variants-en.webp" width="1200" height="692" loading="lazy" alt="Choose size and colour"><figcaption><b><span data-l="ar">الملابس والعبايات</span><span data-l="en">Clothing &amp; abayas</span></b><span data-l="ar">المقاس واللون من نافذة وحدة وقت البيع.</span><span data-l="en">Size and colour from one window at checkout.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/biz-imei-ar.webp" width="1200" height="692" loading="lazy" alt="بيع جوال برقم IMEI"><img data-l="en" src="img/biz-imei-en.webp" width="1200" height="692" loading="lazy" alt="Selling a phone with its IMEI"><figcaption><b><span data-l="ar">الجوالات</span><span data-l="en">Mobiles</span></b><span data-l="ar">رقم IMEI والضمان على الإيصال.</span><span data-l="en">IMEI and warranty on the receipt.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/biz-quotes-ar.webp" width="1200" height="692" loading="lazy" alt="عروض الأسعار"><img data-l="en" src="img/biz-quotes-en.webp" width="1200" height="692" loading="lazy" alt="Quotations"><figcaption><b><span data-l="ar">المواد الصحية</span><span data-l="en">Sanitary ware</span></b><span data-l="ar">عرض السعر يصير فاتورة بضغطة.</span><span data-l="en">A quotation becomes an invoice in one click.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/biz-car-ar.webp" width="1200" height="692" loading="lazy" alt="بيانات السيارة"><img data-l="en" src="img/biz-car-en.webp" width="1200" height="692" loading="lazy" alt="Car details"><figcaption><b><span data-l="ar">إكسسوارات السيارات</span><span data-l="en">Car accessories</span></b><span data-l="ar">رقم اللوحة ونوع السيارة على الفاتورة.</span><span data-l="en">Plate number and model on the invoice.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/biz-tola-ar.webp" width="1200" height="692" loading="lazy" alt="البيع بالتولة"><img data-l="en" src="img/biz-tola-en.webp" width="1200" height="692" loading="lazy" alt="Selling by tola"><figcaption><b><span data-l="ar">العطور والعود</span><span data-l="en">Perfume &amp; oud</span></b><span data-l="ar">بالتولة أو بالجرام، والسعر يتحسب لحاله.</span><span data-l="en">By tola or gram, priced automatically.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/shift-close-ar.webp" width="1200" height="692" loading="lazy" alt="إغلاق الوردية"><img data-l="en" src="img/shift-close-en.webp" width="1200" height="692" loading="lazy" alt="Closing the shift"><figcaption><b><span data-l="ar">إغلاق الوردية</span><span data-l="en">Shift close</span></b><span data-l="ar">الفرق بلون واضح، والملخص يوصلك على واتساب.</span><span data-l="en">The difference in colour, and the summary on WhatsApp.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/reports-dash-ar.webp" width="1200" height="692" loading="lazy" alt="التقارير"><img data-l="en" src="img/reports-dash-en.webp" width="1200" height="692" loading="lazy" alt="Reports"><figcaption><b><span data-l="ar">التقارير</span><span data-l="en">Reports</span></b><span data-l="ar">المبيعات والأرباح وطرق الدفع، PDF وExcel.</span><span data-l="en">Sales, profit and payment methods, in PDF and Excel.</span></figcaption></figure>
+      <figure class="shot"><img data-l="ar" src="img/zatca-connect-ar.webp" width="1200" height="692" loading="lazy" alt="الربط مع فاتورة"><img data-l="en" src="img/zatca-connect-en.webp" width="1200" height="692" loading="lazy" alt="Connecting to Fatoora"><figcaption><b><span data-l="ar">الربط مع «فاتورة»</span><span data-l="en">Connect to Fatoora</span></b><span data-l="ar">برمز OTP من بوابة الهيئة، وميزان يكمل الباقي.</span><span data-l="en">With an OTP from the ZATCA portal; Mizan does the rest.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sectors">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">القطاعات</span><span data-l="en">Built for your trade</span></div>
+    <h2><span data-l="ar">أربعة أنشطة بالتفصيل.</span><span data-l="en">A closer look at four trades.</span></h2>
+    <div class="sectors">
+      <article class="sector">
+        <h3><span data-l="ar">المغاسل والمصابغ</span><span data-l="en">Laundry &amp; dry-clean</span><span class="tag"><span data-l="ar">ثوب · شماغ · عباية</span><span data-l="en">Thobe · Shemagh · Abaya</span></span></h3>
+        <ul>
+          <li><span data-l="ar">تذكرة لكل طلب مع رقم الرف، وتعرف مكان كل قطعة.</span><span data-l="en">A ticket per order with a rack number, so you know where every piece is.</span></li>
+          <li><span data-l="ar">رسالة «طلبك جاهز» على واتساب العميل بضغطة وحدة.</span><span data-l="en">One-click "Your order is ready" WhatsApp message.</span></li>
+          <li><span data-l="ar">أسعار حسب القطعة والخدمة: غسيل، كوي، مستعجل.</span><span data-l="en">Prices per item and service: wash, iron, express.</span></li>
+        </ul>
+        <p class="line"><span data-l="ar">خلّ العميل يجي وطلبه جاهز، بدون مكالمات ولا ضياع قطع.</span><span data-l="en">Customers arrive to a ready order. No calls, no lost items.</span></p>
+      </article>
+      <article class="sector">
+        <h3><span data-l="ar">المطاعم والكافيهات</span><span data-l="en">Restaurants &amp; cafes</span><span class="tag"><span data-l="ar">محلي · سفري · سيارات</span><span data-l="en">Dine-in · Takeaway · Drive-thru</span></span></h3>
+        <ul>
+          <li><span data-l="ar">طاولات وطلبات مفتوحة، وتقسيم الفاتورة.</span><span data-l="en">Tables, open orders and split bills.</span></li>
+          <li><span data-l="ar">شاشة مطبخ تعرض الطلبات أول بأول، أو طابعة للمطبخ.</span><span data-l="en">Kitchen display for live orders, or a kitchen printer.</span></li>
+          <li><span data-l="ar">إضافات مثل الحجم والسكر وبدون بصل.</span><span data-l="en">Modifiers like size, sugar level and "no onion".</span></li>
+        </ul>
+        <p class="line"><span data-l="ar">وقت الزحمة ما ينتظر النت، وميزان ما ينتظره.</span><span data-l="en">Rush hour doesn't wait for the internet. Neither does Mizan.</span></p>
+      </article>
+      <article class="sector">
+        <h3><span data-l="ar">البقالات والسوبرماركت</span><span data-l="en">Grocery &amp; supermarket</span><span class="tag"><span data-l="ar">حبة · علبة · كرتون</span><span data-l="en">Piece · Pack · Carton</span></span></h3>
+        <ul>
+          <li><span data-l="ar">بيع سريع بالباركود، وباركود الميزان للخضار واللحوم.</span><span data-l="en">Fast barcode checkout, with scale barcodes for produce and meat.</span></li>
+          <li><span data-l="ar">مخزون بالوحدة الأساسية وتنبيهات نقص.</span><span data-l="en">Stock in base units with low-stock alerts.</span></li>
+          <li><span data-l="ar">إغلاق وردية أعمى وسجل تدقيق ضد الاختلاس.</span><span data-l="en">Blind shift close and an audit log against theft.</span></li>
+        </ul>
+        <p class="line"><span data-l="ar">كل ريال يدخل الدرج تعرف وين راح.</span><span data-l="en">Know where every riyal in the drawer went.</span></p>
+      </article>
+      <article class="sector">
+        <h3><span data-l="ar">محلات التجزئة</span><span data-l="en">General retail</span><span class="tag">B2B · B2C</span></h3>
+        <ul>
+          <li><span data-l="ar">مرتجعات بإشعار دائن نظامي مرتبط بالفاتورة الأصلية.</span><span data-l="en">Returns as proper credit notes linked to the original invoice.</span></li>
+          <li><span data-l="ar">فواتير ضريبية للشركات وفواتير مبسطة للأفراد.</span><span data-l="en">Tax invoices for businesses and simplified invoices for consumers.</span></li>
+          <li><span data-l="ar">تقارير أرباح ومخزون بـExcel.</span><span data-l="en">Profit and stock reports in Excel.</span></li>
+        </ul>
+        <p class="line"><span data-l="ar">نظام واحد للبيع والمخزون والمحاسبة.</span><span data-l="en">One system for selling, stock and accounting.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="zatca">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">الفوترة الإلكترونية · فاتورة</span><span data-l="en">ZATCA e-invoicing · Fatoora</span></div>
+    <h2><span data-l="ar">جاهز للمرحلة الثانية، وبكلام واضح بدون مبالغة.</span><span data-l="en">Ready for Phase 2, explained plainly.</span></h2>
+    <div class="zatca">
+      <ol>
+        <li><b><span data-l="ar">المرحلة الأولى: الإصدار</span><span data-l="en">Phase 1: Generation</span></b><span data-l="ar">فواتير ضريبية ومبسطة مع رمز QR والحقول المطلوبة.</span><span data-l="en">Standard and simplified tax invoices with QR code and required fields.</span></li>
+        <li><b><span data-l="ar">المرحلة الثانية: الربط والتكامل</span><span data-l="en">Phase 2: Integration</span></b><span data-l="ar">صيغة XML المعتمدة، والختم المشفّر، وسلسلة التجزئة، والإبلاغ والاعتماد عبر منصة «فاتورة».</span><span data-l="en">UBL 2.1 XML, cryptographic stamp, hash chain, reporting and clearance through Fatoora.</span></li>
+        <li><b><span data-l="ar">إشعارات الدائن والمدين</span><span data-l="en">Credit &amp; debit notes</span></b><span data-l="ar">للمرتجعات والتعديلات، مرتبطة بالفاتورة الأصلية مع ذكر السبب.</span><span data-l="en">For returns and adjustments, linked to the original invoice with a reason.</span></li>
+        <li><b><span data-l="ar">كيف يتم الربط؟</span><span data-l="en">How onboarding works</span></b><span data-l="ar">تستخرج رمز OTP من بوابة «فاتورة»، وميزان يتولى طلب الشهادة وفحوصات الامتثال. ونسويها معك عن بُعد إذا احتجت.</span><span data-l="en">Get an OTP from the Fatoora portal; Mizan handles the certificate request and compliance checks. We can do it with you remotely.</span></li>
+      </ol>
+      <div class="qr-tags">
+        <h3><span data-l="ar">ما يحمله رمز QR في الفاتورة المبسطة</span><span data-l="en">What the simplified-invoice QR carries</span></h3>
+        <table>
+          <tr><td class="n">1</td><td><span data-l="ar">اسم البائع</span><span data-l="en">Seller name</span></td></tr>
+          <tr><td class="n">2</td><td><span data-l="ar">الرقم الضريبي</span><span data-l="en">VAT number</span></td></tr>
+          <tr><td class="n">3</td><td><span data-l="ar">تاريخ ووقت الفاتورة</span><span data-l="en">Invoice timestamp</span></td></tr>
+          <tr><td class="n">4</td><td><span data-l="ar">الإجمالي شامل الضريبة</span><span data-l="en">Total incl. VAT</span></td></tr>
+          <tr><td class="n">5</td><td><span data-l="ar">مبلغ الضريبة</span><span data-l="en">VAT amount</span></td></tr>
+          <tr><td class="n">6–9</td><td><span data-l="ar">بصمة الفاتورة والتوقيع والمفتاح العام وختم الهيئة (المرحلة الثانية)</span><span data-l="en">Hash, signature, public key and ZATCA stamp (Phase 2)</span></td></tr>
+        </table>
+        <p class="note"><span data-l="ar">للأمانة: الهيئة لا تعتمد ولا تصادق على مزودي البرامج. المطلوب أن يستوفي الحل متطلباتها، ولهذا صممنا ميزان ليجتاز فحوصات الامتثال التي تجريها منصة «فاتورة» نفسها أثناء الربط.</span><span data-l="en">Honest note: ZATCA doesn't certify or approve software vendors. Your solution must meet its requirements, so Mizan is built to pass the compliance checks Fatoora itself runs during onboarding.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">الأسعار</span><span data-l="en">Pricing</span></div>
+    <h2><span data-l="ar">باقة واحدة. كل شيء فيها.</span><span data-l="en">One plan. Everything included.</span></h2>
+    <p class="intro"><span data-l="ar">السعر بالريال السعودي وشامل ضريبة القيمة المضافة 15%. بدون رسوم لكل مستخدم وبدون رسوم مخفية.</span><span data-l="en">Price in SAR including 15% VAT. No per-user fees, no hidden fees.</span></p>
+    <div class="plans">
+      <article class="plan pro">
+        <span class="badge"><span data-l="ar">جرّب 14 يوم مجاناً</span><span data-l="en">14-day free trial</span></span>
+        <h3><span data-l="ar">ميزان سولو</span><span data-l="en">Mizan Solo</span></h3>
+        <p class="who"><span data-l="ar">لمحلك على جهاز كاشير واحد، لأي نشاط: بقالة، مغسلة، مطعم أو كافيه، أو محل تجزئة.</span><span data-l="en">For your shop on one POS device, any trade: grocery, laundry, restaurant or cafe, or retail.</span></p>
+        <div class="price">
+          <span class="amt num">599</span>
+          <span class="per"><span data-l="ar">ريال / سنوياً</span><span data-l="en">SAR / year</span></span>
+        </div>
+        <p class="who"><span data-l="ar">أقل من 50 ريال في الشهر.</span><span data-l="en">Less than SAR 50 a month.</span></p>
+        <a class="btn btn-primary" href="#contact"><span data-l="ar">ابدأ التجربة المجانية</span><span data-l="en">Start free trial</span></a>
+      </article>
+      <article class="plan">
+        <h3><span data-l="ar">وش يشمل الاشتراك؟</span><span data-l="en">What's included</span></h3>
+        <ul>
+          <li><span data-l="ar">البرنامج كامل: البيع والمخزون والمحاسبة والتقارير والفوترة الإلكترونية</span><span data-l="en">The full app: selling, stock, accounting, reports and e-invoicing</span></li>
+          <li><span data-l="ar">كل التحديثات خلال السنة، ومنها تحديثات متطلبات الهيئة</span><span data-l="en">All updates during the year, including ZATCA requirement changes</span></li>
+          <li><span data-l="ar">دعم فني على واتساب بالعربي والإنجليزي</span><span data-l="en">Support on WhatsApp in Arabic and English</span></li>
+          <li><span data-l="ar">دليل استخدام مصوّر بالعربي والإنجليزي (PDF) بخطوات سهلة</span><span data-l="en">Illustrated user guide in Arabic and English (PDF) with easy steps</span></li>
+          <li><span data-l="ar">مستخدمين وكاشيرات بلا حدود على نفس الجهاز</span><span data-l="en">Unlimited users and cashiers on the device</span></li>
+          <li><span data-l="ar">نسخ احتياطي تلقائي على جهازك أو Google Drive</span><span data-l="en">Automatic backups to your PC or Google Drive</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="launch"><span data-l="ar">جرّب 14 يوم مجاناً بكل المميزات بدون بطاقة. وإذا ما جددت بعد السنة، عندك 7 أيام سماح، وبعدها يصير البرنامج للقراءة فقط وتبقى بياناتك وتقاريرك متاحة لك دائماً.</span><span data-l="en">Try every feature free for 14 days, no card needed. If you don't renew after the year, you get 7 days of grace, then Mizan turns read-only and your data and reports always stay available to you.</span><br><b><span data-l="ar">🎁 ادعُ صاحب محل: كل محل يشترك عن طريقك يضيف لك شهراً مجانياً على اشتراكك.</span><span data-l="en">🎁 Refer a shop owner: every shop that subscribes through you adds one free month to your subscription.</span></b></div>
+  </div>
+</section>
+
+<section class="block alt" id="download">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">التحميل والشراء</span><span data-l="en">Download &amp; buy</span></div>
+    <h2><span data-l="ar">جرّبه اليوم، واشترك متى ما كنت جاهز.</span><span data-l="en">Try it today. Subscribe when you're ready.</span></h2>
+    <div class="buy-grid">
+      <article class="buy-card">
+        <span class="step">1</span>
+        <h3><span data-l="ar">حمّل النسخة التجريبية</span><span data-l="en">Download the free trial</span></h3>
+        <p><span data-l="ar">14 يوم مجاناً بكل المميزات. يعمل على ويندوز 10 و11 بدون إنترنت.</span><span data-l="en">14 days free with every feature. Windows 10 and 11, works offline.</span></p>
+        <a class="btn btn-primary" id="downloadLink" href="#download"><span data-l="ar">تحميل ميزان (ويندوز)</span><span data-l="en">Download Mizan (Windows)</span></a>
+        <p class="tiny"><span data-l="ar">إذا ظهرت رسالة «Windows protected your PC»: اضغط More info ثم Run anyway. هذا طبيعي للبرامج الجديدة.</span><span data-l="en">If Windows shows "Windows protected your PC": click More info, then Run anyway. This is normal for new apps.</span></p>
+        <p class="tiny"><span data-l="ar">أو نجيك بالبرنامج على فلاشة ونركّبه لك.</span><span data-l="en">Or we bring it on a USB drive and install it for you.</span></p>
+        <p class="tiny"><b><span data-l="ar">تعرّف أكثر (PDF):</span><span data-l="en">Learn more (PDF):</span></b>
+          <a href="https://github.com/hassma0k/mizan-download/releases/latest/download/Mizan-Booklet-AR.pdf"><span data-l="ar">الكتيّب</span><span data-l="en">Booklet (Arabic)</span></a> ·
+          <a href="https://github.com/hassma0k/mizan-download/releases/latest/download/Mizan-Booklet-EN.pdf"><span data-l="ar">الكتيّب بالإنجليزي</span><span data-l="en">Booklet (English)</span></a> ·
+          <a href="https://github.com/hassma0k/mizan-download/releases/latest/download/Mizan-Slides-AR.pdf"><span data-l="ar">العرض التقديمي</span><span data-l="en">Slides (Arabic)</span></a> ·
+          <a href="https://github.com/hassma0k/mizan-download/releases/latest/download/Mizan-Slides-EN.pdf"><span data-l="ar">العرض بالإنجليزي</span><span data-l="en">Slides (English)</span></a></p>
+      </article>
+      <article class="buy-card" id="payCard" hidden>
+        <span class="step">2</span>
+        <h3><span data-l="ar">ادفع أونلاين</span><span data-l="en">Pay online</span></h3>
+        <p><span data-l="ar">ميزان سولو — 599 ريال سنوياً شامل الضريبة.</span><span data-l="en">Mizan Solo — SAR 599 per year incl. VAT.</span></p>
+        <div class="pay-methods" aria-label="Payment methods"><span>Apple&nbsp;Pay</span><span>مدى mada</span><span>Visa</span><span>Mastercard</span></div>
+        <a class="btn btn-gold" id="payLink" href="#request"><span data-l="ar">ادفع الآن</span><span data-l="en">Pay now</span></a>
+        <p class="tiny"><span data-l="ar">بعد الدفع أرسل لنا «رمز الجهاز» من الإعدادات › الترخيص، ويوصلك مفتاح التفعيل على واتساب أو الإيميل.</span><span data-l="en">After paying, send us your Machine code (Settings › License); your activation key arrives by WhatsApp or email.</span></p>
+      </article>
+      <article class="buy-card" id="request">
+        <span class="step" id="requestStep">2</span>
+        <h3><span data-l="ar">اطلب الاشتراك ونتواصل معك</span><span data-l="en">Request your license — we'll contact you</span></h3>
+        <p class="tiny"><span data-l="ar">نتواصل معك بالجوال أو الإيميل لإتمام الدفع (تحويل بنكي أو STC Pay أو نقداً عند الزيارة)، ثم يوصلك مفتاح التفعيل على واتساب أو الإيميل.</span><span data-l="en">We contact you by phone or email to complete payment (bank transfer, STC Pay or cash on visit), then your activation key arrives by WhatsApp or email.</span></p>
+        <form id="reqForm" novalidate>
+          <label for="rqName"><span data-l="ar">الاسم</span><span data-l="en">Your name</span></label>
+          <input id="rqName" required autocomplete="name">
+          <label for="rqShop"><span data-l="ar">اسم المحل</span><span data-l="en">Shop name</span></label>
+          <input id="rqShop" required>
+          <div class="two">
+            <div><label for="rqPhone"><span data-l="ar">الجوال</span><span data-l="en">Mobile</span></label><input id="rqPhone" required inputmode="tel" placeholder="05XXXXXXXX" dir="ltr"></div>
+            <div><label for="rqEmail"><span data-l="ar">الإيميل (اختياري)</span><span data-l="en">Email (optional)</span></label><input id="rqEmail" type="email" dir="ltr"></div>
+          </div>
+          <div class="two">
+            <div><label for="rqType"><span data-l="ar">نوع النشاط</span><span data-l="en">Business type</span></label>
+              <select id="rqType">
+                <option>مغسلة ملابس · Laundry</option><option>مطعم · Restaurant</option><option>مقهى · Café</option>
+                <option>مواد صحية · Sanitary ware</option><option>زينة سيارات · Car accessories</option><option>بقالة · Grocery</option>
+                <option>حلاقة وصالون · Salon</option><option>ملابس وعبايات · Clothing</option><option>جوالات · Mobiles</option>
+                <option>عطور وعود · Perfume</option><option>محل آخر · Other</option>
+              </select></div>
+            <div><label for="rqPay"><span data-l="ar">طريقة الدفع المفضلة</span><span data-l="en">Preferred payment</span></label>
+              <select id="rqPay">
+                <option>تحويل بنكي · Bank transfer</option>
+                <option>STC Pay</option><option>نقداً عند الزيارة · Cash on visit</option>
+              </select></div>
+          </div>
+          <label for="rqCode"><span data-l="ar">رمز الجهاز (إذا ثبّت البرنامج)</span><span data-l="en">Machine code (if installed)</span></label>
+          <input id="rqCode" placeholder="MZN-XXXX-XXXX-XXXX" dir="ltr">
+          <p class="form-error" id="rqError" hidden><span data-l="ar">فضلاً اكتب الاسم واسم المحل ورقم الجوال.</span><span data-l="en">Please enter your name, shop name and mobile number.</span></p>
+          <button class="btn btn-primary" type="submit"><span data-l="ar">جهّز الطلب</span><span data-l="en">Prepare my request</span></button>
+        </form>
+        <div class="req-out" id="reqOut" hidden>
+          <p><b><span data-l="ar">طلبك جاهز — أرسله بالطريقة اللي تناسبك:</span><span data-l="en">Your request is ready — send it the way you prefer:</span></b></p>
+          <pre id="reqText"></pre>
+          <div class="ctas">
+            <a class="btn btn-primary" id="reqWa" target="_blank" rel="noopener"><span data-l="ar">إرسال على واتساب</span><span data-l="en">Send on WhatsApp</span></a>
+            <a class="btn btn-ghost" id="reqMail"><span data-l="ar">إرسال بالإيميل</span><span data-l="en">Send by email</span></a>
+            <button class="btn btn-ghost" type="button" id="reqCopy"><span data-l="ar">نسخ الطلب</span><span data-l="en">Copy request</span></button>
+          </div>
+          <p class="tiny"><span data-l="ar">واتساب:</span><span data-l="en">WhatsApp:</span> <span class="num" id="vendorPhoneText"></span> · <span data-l="ar">الإيميل:</span><span data-l="en">Email:</span> <span class="num" id="vendorEmailText"></span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">الأسئلة الشائعة</span><span data-l="en">FAQ</span></div>
+    <h2><span data-l="ar">أسئلة يسألها أصحاب المحلات.</span><span data-l="en">Questions shop owners ask.</span></h2>
+    <div class="faq">
+      <details><summary><span data-l="ar">هل ميزان يحتاج إنترنت؟</span><span data-l="en">Does Mizan need internet?</span></summary><p><span data-l="ar">لا للبيع. البيع والطباعة والمخزون والتقارير والمحاسبة كلها تشتغل بدون إنترنت. تحتاج اتصالاً لإرسال الفواتير لـ«فاتورة» في المرحلة الثانية: المبسطة تُرسل تلقائياً أول ما يرجع النت، والفاتورة الضريبية للشركات تحتاج اعتماد الهيئة قبل تسليمها.</span><span data-l="en">Not to sell. Sales, printing, stock, reports and accounting all work offline. You need a connection to send invoices to Fatoora under Phase 2: simplified invoices go out automatically when you're back online, and B2B tax invoices must be cleared before you hand them over.</span></p></details>
+      <details><summary><span data-l="ar">هل ميزان معتمد من الهيئة؟</span><span data-l="en">Is Mizan certified by ZATCA?</span></summary><p><span data-l="ar">الهيئة لا تعتمد ولا تصادق على البرامج ولا مزوديها. المطلوب أن يستوفي الحل المتطلبات، وميزان مصمم وفقها ويجتاز فحوصات الامتثال في منصة «فاتورة» أثناء الربط.</span><span data-l="en">ZATCA doesn't certify software or vendors. Your solution must meet the rules; Mizan is built to them and passes the compliance checks Fatoora runs during onboarding.</span></p></details>
+      <details><summary><span data-l="ar">وش يصير إذا انتهت السنة وما جددت؟</span><span data-l="en">What if I don't renew after the year?</span></summary><p><span data-l="ar">البيع يتوقف بعد أسبوع سماح، لكن بياناتك تبقى لك: تقدر تشوف الفواتير وتطبع التقارير وتصدّر كل شيء، والفواتير المعلقة تُرسل للهيئة. التجديد بضغطة، ويوصلك رمز التفعيل على واتساب.</span><span data-l="en">Selling stops after a one-week grace period, but your data stays yours: you can view invoices, print reports and export everything, and pending invoices are still sent to ZATCA. Renewal takes one click; your activation key arrives on WhatsApp.</span></p></details>
+      <details><summary><span data-l="ar">لو خرب الجهاز، هل تضيع بياناتي؟</span><span data-l="en">If my PC dies, do I lose my data?</span></summary><p><span data-l="ar">لا. ميزان ياخذ نسخة احتياطية مشفرة تلقائياً كل يوم وعند إغلاق الوردية، على فلاشة أو مجلد تختاره، وتسترجع كل شيء على جهاز جديد من أول شاشة. وحتى لو حذفت البرنامج وأعدت تثبيته، تبقى بياناتك.</span><span data-l="en">No. Mizan backs up automatically every day and at shift close, to a USB drive or folder you choose, and you restore everything on a new PC from the very first screen. Even uninstalling and reinstalling keeps your data.</span></p></details>
+      <details><summary><span data-l="ar">هل يطبع عربي صح على الطابعة الحرارية؟</span><span data-l="en">Does Arabic print correctly?</span></summary><p><span data-l="ar">نعم. نطبع الإيصال كصورة، فالخط العربي يطلع متصلاً وواضحاً على طابعات 58 و80 مم.</span><span data-l="en">Yes. Receipts print as images, so Arabic comes out joined and clear on 58 and 80 mm printers.</span></p></details>
+      <details><summary><span data-l="ar">وش الأجهزة اللي يشتغل عليها؟</span><span data-l="en">What hardware does it run on?</span></summary><p><span data-l="ar">أي جهاز ويندوز 10 أو 11، مع معظم الطابعات الحرارية وقارئات الباركود ودرج النقود والموازين اللي تطبع ملصق باركود.</span><span data-l="en">Any Windows 10 or 11 PC, with most thermal printers, barcode scanners, cash drawers and label-printing scales.</span></p></details>
+      <details><summary><span data-l="ar">هل أقدر أجرب قبل ما أشتري؟</span><span data-l="en">Can I try before I buy?</span></summary><p><span data-l="ar">أكيد. 14 يوم بكل المميزات وبدون بطاقة، وبعد الشراء تكمل على نفس البيانات.</span><span data-l="en">Yes: 14 days, every feature, no card. After you buy, you keep the same data.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span data-l="ar">جاهز تبيع بدون قلق؟</span><span data-l="en">Ready to sell without worry?</span></h2>
+      <p><span data-l="ar">حمّل ميزان وجرّبه 14 يوم مجاناً، أو كلّمنا على واتساب ونعرض لك البرنامج على نشاطك خلال 15 دقيقة.</span><span data-l="en">Download Mizan and try it free for 14 days, or message us on WhatsApp for a 15-minute demo on your kind of business.</span></p>
+    </div>
+    <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-gold" href="#download"><span data-l="ar">جرّب مجاناً</span><span data-l="en">Start free trial</span></a>
+      <a class="btn btn-ghost" href="https://wa.me/966504468501" target="_blank" rel="noopener"><span data-l="ar">واتساب: </span><span data-l="en">WhatsApp: </span><span class="num">+966 50 446 8501</span></a>
+    </div>
+    <div class="qr-mini"><img src="img/qr-whatsapp.png" width="112" height="112" loading="lazy" alt="WhatsApp QR"><span><span data-l="ar">من الكمبيوتر؟ امسح الرمز بجوالك وكلّمنا على واتساب.</span><span data-l="en">On a computer? Scan with your phone to chat on WhatsApp.</span></span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg><span><span data-l="ar">ميزان — كاشير ومحاسبة للمحلات السعودية</span><span data-l="en">Mizan — POS &amp; accounting for Saudi shops</span></span></a>
+    <nav aria-label="Footer">
+      <a href="#features"><span data-l="ar">المميزات</span><span data-l="en">Features</span></a>
+      <a href="#screens"><span data-l="ar">صور البرنامج</span><span data-l="en">Screenshots</span></a>
+      <a href="#pricing"><span data-l="ar">الأسعار</span><span data-l="en">Pricing</span></a>
+      <a href="#zatca"><span data-l="ar">الفوترة الإلكترونية</span><span data-l="en">E-invoicing</span></a>
+      <a href="#faq"><span data-l="ar">الأسئلة الشائعة</span><span data-l="en">FAQ</span></a>
+    </nav>
+    <div>© 2026 Mizan</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('mizan-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('mizan-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ar');
+  document.getElementById('langBtn').addEventListener('click', function () { setLang(root.lang === 'ar' ? 'en' : 'ar'); });
+
+  // ---- Vendor settings: FILL THESE IN before going live --------------------------------------
+  var VENDOR = {
+    whatsapp: '966504468501',           // international format without + (business WhatsApp)
+    email: 'alhassan.mu@gmail.com',     // where purchase requests go
+    downloadUrl: 'https://github.com/hassma0k/mizan-download/releases/latest/download/MizanPOS-Setup.exe', // public trial installer (always the newest)
+    payUrl: ''                          // payment link (Moyasar / Tap / other) for 599 SAR — leave empty to use the request form
+  };
+  // ---------------------------------------------------------------------------------------------
+  if (VENDOR.downloadUrl) { document.getElementById('downloadLink').href = VENDOR.downloadUrl; }
+  // Online payment card appears only once a payment link exists (needs a CR / freelance document — see docs/04-PAYMENTS.md).
+  if (VENDOR.payUrl) {
+    var pl = document.getElementById('payLink'); pl.href = VENDOR.payUrl; pl.target = '_blank'; pl.rel = 'noopener';
+    document.getElementById('payCard').hidden = false;
+    document.getElementById('requestStep').textContent = '3';
+  }
+  document.getElementById('vendorPhoneText').textContent = '+' + VENDOR.whatsapp;
+  document.getElementById('vendorEmailText').textContent = VENDOR.email;
+
+  var form = document.getElementById('reqForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    function v(id) { return document.getElementById(id).value.trim(); }
+    var ok = v('rqName') && v('rqShop') && v('rqPhone');
+    document.getElementById('rqError').hidden = !!ok;
+    if (!ok) { return; }
+    var text = 'طلب اشتراك ميزان سولو (599 ريال/سنة) — Mizan Solo subscription request\n' +
+      'الاسم / Name: ' + v('rqName') + '\n' +
+      'المحل / Shop: ' + v('rqShop') + '\n' +
+      'الجوال / Mobile: ' + v('rqPhone') + '\n' +
+      (v('rqEmail') ? 'الإيميل / Email: ' + v('rqEmail') + '\n' : '') +
+      'النشاط / Business: ' + v('rqType') + '\n' +
+      'الدفع / Payment: ' + v('rqPay') + '\n' +
+      (v('rqCode') ? 'رمز الجهاز / Machine code: ' + v('rqCode') + '\n' : '');
+    document.getElementById('reqText').textContent = text;
+    document.getElementById('reqWa').href = 'https://wa.me/' + VENDOR.whatsapp + '?text=' + encodeURIComponent(text);
+    document.getElementById('reqMail').href = 'mailto:' + VENDOR.email + '?subject=' + encodeURIComponent('Mizan subscription request – ' + v('rqShop')) + '&body=' + encodeURIComponent(text);
+    document.getElementById('reqOut').hidden = false;
+  });
+  document.getElementById('reqCopy').addEventListener('click', function () {
+    var t = document.getElementById('reqText').textContent;
+    try { navigator.clipboard.writeText(t).catch(function () {}); } catch (err) { /* select manually */ }
+  });
+
+  // Decorative QR-like pattern for the sample receipt (deterministic, not a real code).
+  var svg = document.getElementById('qr'), n = 29, seed = 7, out = '';
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  function finder(x, y) { out += '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#111"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#111"/>'; }
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+    var inFinder = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+    if (!inFinder && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#111"/>';
+  }
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+  svg.innerHTML = '<rect width="29" height="29" fill="#fff"/>' + out;
+})();
+</script>
