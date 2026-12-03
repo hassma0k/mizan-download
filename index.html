@@ -1,6 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mizan POS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="برنامج كاشير ومحاسبة لويندوز يعمل بدون إنترنت، يدعم الفوترة الإلكترونية (فاتورة) بمرحلتيها، للمغاسل والمطاعم والبقالات والمحلات. اشتراك واحد بـ599 ريال بالسنة. جرّب 14 يوم مجاناً.">
+<meta name="description" content="برنامج كاشير ومحاسبة لويندوز يعمل بدون إنترنت، يدعم الفوترة الإلكترونية (فاتورة) بمرحلتيها، للمغاسل والمطاعم والبقالات والمحلات. عرض إطلاق لفترة محدودة: اشتراك سنوي واحد بـ999 ريال بدل 1299 شامل الضريبة. جرّب 14 يوم مجاناً.">
 <link rel="icon" type="image/png" href="img/mizan-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,7 +158,14 @@ section.alt .feature { background: var(--paper); }
 .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .price .amt { font: 700 44px var(--display); }
 .price .per { color: var(--slate); }
-.price .was { text-decoration: line-through; color: var(--slate); font-size: 16px; }
+.price .was { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #C8423B; color: var(--slate); font: 600 24px var(--display); }
+.offer-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); border-radius: 999px; padding: 3px 12px; font: 700 13px var(--display); }
+.hero-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 18px; font-size: 16px; }
+.hero-offer s { color: var(--slate); text-decoration-color: #C8423B; text-decoration-thickness: 2px; }
+.hero-offer b { font: 700 24px var(--display); color: var(--teal); }
+.closing .hero-offer, .closing .hero-offer s { color: #BFD8D4; }
+.closing .hero-offer b { color: var(--gold); }
+.closing .offer-tag { background: transparent; color: #FFE6A6; }
 .plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15.5px; }
 .plan ul li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-inline-end: 8px; }
 .addons { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; max-width: 920px; color: var(--slate); font-size: 15.5px; }
@@ -192,11 +202,20 @@ footer nav a:hover { color: var(--teal); }
 .buy-card .step { position: absolute; top: -14px; inset-inline-start: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 700 15px var(--display); }
 .buy-card h3 { font-size: 20px; }
 .buy-card .tiny { font-size: 13.5px; color: var(--slate); }
-.pay-methods { display: flex; flex-wrap: wrap; gap: 8px; }
-.pay-methods span { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 4px 10px; font: 600 13px var(--body); }
+.how { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: how; }
+.how li { counter-increment: how; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: var(--slate); line-height: 1.5; min-width: 0; }
+.how li::before { content: counter(how); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 8px; border-radius: 50%; background: var(--teal); color: #fff; font: 700 13px var(--display); }
+.how li b { color: var(--ink); font-family: var(--display); }
+.buy-price s { color: var(--slate); text-decoration-color: #C8423B; text-decoration-thickness: 2px; }
+.buy-price b { font: 700 26px var(--display); color: var(--teal); }
+.need { border: 0; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+.need legend { font: 600 13.5px var(--body); color: var(--slate); padding: 0; margin-bottom: 6px; }
+#reqForm .need label.opt { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--ink); font: 600 15px var(--body); }
+#reqForm .need label.opt:has(input:checked) { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.need input { width: 18px; height: 18px; accent-color: var(--teal); flex: none; margin: 0; }
 #reqForm { display: grid; gap: 8px; }
 #reqForm label { font: 600 13.5px var(--body); color: var(--slate); }
-#reqForm input, #reqForm select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 15px var(--body); background: var(--surface); color: var(--ink); }
+#reqForm input:not([type="radio"]), #reqForm select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 15px var(--body); background: var(--surface); color: var(--ink); }
 #reqForm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .form-error { color: #C8423B; font-weight: 600; font-size: 14px; }
 .req-out pre { white-space: pre-wrap; background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 12px; font: 13.5px var(--body); max-height: 220px; overflow: auto; }
@@ -278,9 +297,11 @@ footer nav a:hover { color: var(--teal); }
         <span data-l="en">Keep selling without internet.<br><em>Stay ready for Fatoora.</em></span>
       </h1>
       <p class="lead">
-        <span data-l="ar">ميزان برنامج كاشير ومحاسبة لويندوز للبقالات والمغاسل والمطاعم والمحلات في السعودية. يدعم الفوترة الإلكترونية بمرحلتيها، ويطبع إيصالاً عربياً واضحاً، ويحمي درجك من الضياع. اشتراك سنوي واحد بـ599 ريال يشمل البرنامج والتحديثات والدعم ودليل الاستخدام.</span>
-        <span data-l="en">Mizan is a Windows POS and accounting app built for Saudi groceries, laundries, restaurants and shops. It supports ZATCA e-invoicing Phase 1 and Phase 2, prints clear Arabic receipts and keeps your cash drawer honest. One yearly plan of SAR 599 covers the app, updates, support and the user guide.</span>
+        <span data-l="ar">ميزان برنامج كاشير ومحاسبة لويندوز للبقالات والمغاسل والمطاعم والمحلات في السعودية. يدعم الفوترة الإلكترونية بمرحلتيها، ويطبع إيصالاً عربياً واضحاً، ويحمي درجك من الضياع. اشتراك سنوي واحد يشمل البرنامج والتحديثات والدعم ودليل الاستخدام.</span>
+        <span data-l="en">Mizan is a Windows POS and accounting app built for Saudi groceries, laundries, restaurants and shops. It supports ZATCA e-invoicing Phase 1 and Phase 2, prints clear Arabic receipts and keeps your cash drawer honest. One yearly plan covers the app, updates, support and the user guide.</span>
       </p>
+      <p class="hero-offer"><span class="offer-tag"><span data-l="ar">عرض إطلاق لفترة محدودة</span><span data-l="en">Limited-time launch offer</span></span>
+        <s class="num" aria-label="1299">1299</s> <b class="num">999</b> <span><span data-l="ar">ريال / سنة شامل الضريبة</span><span data-l="en">SAR / year incl. VAT</span></span></p>
       <div class="ctas">
         <a class="btn btn-primary" href="#download"><span data-l="ar">جرّب مجاناً 14 يوم</span><span data-l="en">Start your 14-day free trial</span></a>
         <a class="btn btn-ghost" href="#contact"><span data-l="ar">كلّمنا على واتساب</span><span data-l="en">Chat with us on WhatsApp</span></a>
@@ -496,15 +517,17 @@ footer nav a:hover { color: var(--teal); }
     <p class="intro"><span data-l="ar">السعر بالريال السعودي وشامل ضريبة القيمة المضافة 15%. بدون رسوم لكل مستخدم وبدون رسوم مخفية.</span><span data-l="en">Price in SAR including 15% VAT. No per-user fees, no hidden fees.</span></p>
     <div class="plans">
       <article class="plan pro">
-        <span class="badge"><span data-l="ar">جرّب 14 يوم مجاناً</span><span data-l="en">14-day free trial</span></span>
+        <span class="badge"><span data-l="ar">عرض إطلاق لفترة محدودة</span><span data-l="en">Limited-time launch offer</span></span>
         <h3><span data-l="ar">ميزان سولو</span><span data-l="en">Mizan Solo</span></h3>
         <p class="who"><span data-l="ar">لمحلك على جهاز كاشير واحد، لأي نشاط: بقالة، مغسلة، مطعم أو كافيه، أو محل تجزئة.</span><span data-l="en">For your shop on one POS device, any trade: grocery, laundry, restaurant or cafe, or retail.</span></p>
         <div class="price">
-          <span class="amt num">599</span>
-          <span class="per"><span data-l="ar">ريال / سنوياً</span><span data-l="en">SAR / year</span></span>
+          <s class="was num">1299</s>
+          <span class="amt num">999</span>
+          <span class="per"><span data-l="ar">ريال / سنة شامل الضريبة</span><span data-l="en">SAR / year incl. VAT</span></span>
         </div>
-        <p class="who"><span data-l="ar">أقل من 50 ريال في الشهر.</span><span data-l="en">Less than SAR 50 a month.</span></p>
-        <a class="btn btn-primary" href="#contact"><span data-l="ar">ابدأ التجربة المجانية</span><span data-l="en">Start free trial</span></a>
+        <p class="who"><span data-l="ar">أقل من 84 ريال في الشهر. وفّر 300 ريال مع عرض الإطلاق.</span><span data-l="en">Less than SAR 84 a month. Save SAR 300 with the launch offer.</span></p>
+        <a class="btn btn-primary" href="#download"><span data-l="ar">ابدأ التجربة المجانية 14 يوم</span><span data-l="en">Start your 14-day free trial</span></a>
+        <a class="btn btn-ghost" href="#request"><span data-l="ar">اطلب اشتراكك</span><span data-l="en">Request your subscription</span></a>
       </article>
       <article class="plan">
         <h3><span data-l="ar">وش يشمل الاشتراك؟</span><span data-l="en">What's included</span></h3>
@@ -524,8 +547,16 @@ footer nav a:hover { color: var(--teal); }
 
 <section class="block alt" id="download">
   <div class="wrap">
-    <div class="eyebrow"><span data-l="ar">التحميل والشراء</span><span data-l="en">Download &amp; buy</span></div>
+    <div class="eyebrow"><span data-l="ar">التحميل والاشتراك</span><span data-l="en">Download &amp; subscribe</span></div>
     <h2><span data-l="ar">جرّبه اليوم، واشترك متى ما كنت جاهز.</span><span data-l="en">Try it today. Subscribe when you're ready.</span></h2>
+    <ol class="how" aria-label="How subscribing works">
+      <li><b><span data-l="ar">حمّل ميزان</span><span data-l="en">Download Mizan</span></b><br><span data-l="ar">وثبّته على جهاز الكاشير.</span><span data-l="en">and install it on your POS PC.</span></li>
+      <li><b><span data-l="ar">جرّب 14 يوم</span><span data-l="en">Try it 14 days</span></b><br><span data-l="ar">بكل المميزات، مجاناً.</span><span data-l="en">every feature, free.</span></li>
+      <li><b><span data-l="ar">أرسل طلبك</span><span data-l="en">Send your request</span></b><br><span data-l="ar">من النموذج تحت، على واتساب أو الإيميل.</span><span data-l="en">with the form below, by WhatsApp or email.</span></li>
+      <li><b><span data-l="ar">نتواصل معك</span><span data-l="en">We contact you</span></b><br><span data-l="ar">وتدفع لنا مباشرة.</span><span data-l="en">and you pay us directly.</span></li>
+      <li><b><span data-l="ar">يوصلك رمز التفعيل</span><span data-l="en">Get your activation code</span></b><br><span data-l="ar">على واتساب أو الإيميل.</span><span data-l="en">by WhatsApp or email.</span></li>
+      <li><b><span data-l="ar">اكتب الرمز في البرنامج</span><span data-l="en">Type it in the app</span></b><br><span data-l="ar">الإعدادات › الترخيص › «إدخال رمز التفعيل».</span><span data-l="en">Settings › License › "Enter activation code".</span></li>
+    </ol>
     <div class="buy-grid">
       <article class="buy-card">
         <span class="step">1</span>
@@ -540,18 +571,12 @@ footer nav a:hover { color: var(--teal); }
           <a href="https://github.com/hassma0k/mizan-download/releases/latest/download/Mizan-Slides-AR.pdf"><span data-l="ar">العرض التقديمي</span><span data-l="en">Slides (Arabic)</span></a> ·
           <a href="https://github.com/hassma0k/mizan-download/releases/latest/download/Mizan-Slides-EN.pdf"><span data-l="ar">العرض بالإنجليزي</span><span data-l="en">Slides (English)</span></a></p>
       </article>
-      <article class="buy-card" id="payCard" hidden>
-        <span class="step">2</span>
-        <h3><span data-l="ar">ادفع أونلاين</span><span data-l="en">Pay online</span></h3>
-        <p><span data-l="ar">ميزان سولو — 599 ريال سنوياً شامل الضريبة.</span><span data-l="en">Mizan Solo — SAR 599 per year incl. VAT.</span></p>
-        <div class="pay-methods" aria-label="Payment methods"><span>Apple&nbsp;Pay</span><span>مدى mada</span><span>Visa</span><span>Mastercard</span></div>
-        <a class="btn btn-gold" id="payLink" href="#request"><span data-l="ar">ادفع الآن</span><span data-l="en">Pay now</span></a>
-        <p class="tiny"><span data-l="ar">بعد الدفع أرسل لنا «رمز الجهاز» من الإعدادات › الترخيص، ويوصلك مفتاح التفعيل على واتساب أو الإيميل.</span><span data-l="en">After paying, send us your Machine code (Settings › License); your activation key arrives by WhatsApp or email.</span></p>
-      </article>
       <article class="buy-card" id="request">
-        <span class="step" id="requestStep">2</span>
-        <h3><span data-l="ar">اطلب الاشتراك ونتواصل معك</span><span data-l="en">Request your license — we'll contact you</span></h3>
-        <p class="tiny"><span data-l="ar">نتواصل معك بالجوال أو الإيميل لإتمام الدفع (تحويل بنكي أو STC Pay أو نقداً عند الزيارة)، ثم يوصلك مفتاح التفعيل على واتساب أو الإيميل.</span><span data-l="en">We contact you by phone or email to complete payment (bank transfer, STC Pay or cash on visit), then your activation key arrives by WhatsApp or email.</span></p>
+        <span class="step">2</span>
+        <h3><span data-l="ar">اطلب اشتراكك</span><span data-l="en">Request your subscription</span></h3>
+        <span class="offer-tag"><span data-l="ar">عرض إطلاق لفترة محدودة</span><span data-l="en">Limited-time launch offer</span></span>
+        <p class="buy-price"><s class="num">1299</s> <b class="num">999</b> <span data-l="ar">ريال / سنة شامل الضريبة — جهاز واحد، أي نشاط.</span><span data-l="en">SAR / year incl. VAT — one device, any business.</span></p>
+        <p class="tiny"><span data-l="ar">أرسل الطلب ونتواصل معك لإتمام الدفع، ثم يوصلك «رمز التفعيل» على واتساب أو الإيميل. تكتبه في البرنامج: الإعدادات › الترخيص › «إدخال رمز التفعيل». ولو تبي وقت أكثر للتجربة، اطلب رمز تجربة مجانية 14 يوم.</span><span data-l="en">Send the request and we contact you to complete payment, then your activation code arrives by WhatsApp or email. Type it in the app: Settings › License › "Enter activation code". Need more time to decide? Ask for a free 14-day trial code.</span></p>
         <form id="reqForm" novalidate>
           <label for="rqName"><span data-l="ar">الاسم</span><span data-l="en">Your name</span></label>
           <input id="rqName" required autocomplete="name">
@@ -561,7 +586,7 @@ footer nav a:hover { color: var(--teal); }
             <div><label for="rqPhone"><span data-l="ar">الجوال</span><span data-l="en">Mobile</span></label><input id="rqPhone" required inputmode="tel" placeholder="05XXXXXXXX" dir="ltr"></div>
             <div><label for="rqEmail"><span data-l="ar">الإيميل (اختياري)</span><span data-l="en">Email (optional)</span></label><input id="rqEmail" type="email" dir="ltr"></div>
           </div>
-          <div class="two">
+          <div>
             <div><label for="rqType"><span data-l="ar">نوع النشاط</span><span data-l="en">Business type</span></label>
               <select id="rqType">
                 <option>مغسلة ملابس · Laundry</option><option>مطعم · Restaurant</option><option>مقهى · Café</option>
@@ -569,14 +594,12 @@ footer nav a:hover { color: var(--teal); }
                 <option>حلاقة وصالون · Salon</option><option>ملابس وعبايات · Clothing</option><option>جوالات · Mobiles</option>
                 <option>عطور وعود · Perfume</option><option>محل آخر · Other</option>
               </select></div>
-            <div><label for="rqPay"><span data-l="ar">طريقة الدفع المفضلة</span><span data-l="en">Preferred payment</span></label>
-              <select id="rqPay">
-                <option>تحويل بنكي · Bank transfer</option>
-                <option>STC Pay</option><option>نقداً عند الزيارة · Cash on visit</option>
-              </select></div>
           </div>
-          <label for="rqCode"><span data-l="ar">رمز الجهاز (إذا ثبّت البرنامج)</span><span data-l="en">Machine code (if installed)</span></label>
-          <input id="rqCode" placeholder="MZN-XXXX-XXXX-XXXX" dir="ltr">
+          <fieldset class="need">
+            <legend><span data-l="ar">وش تحتاج؟</span><span data-l="en">What do you need?</span></legend>
+            <label class="opt"><input type="radio" name="rqNeed" value="annual" checked><span><span data-l="ar">اشتراك سنوي — 999 ريال</span><span data-l="en">Annual subscription — SAR 999</span></span></label>
+            <label class="opt"><input type="radio" name="rqNeed" value="trial"><span><span data-l="ar">رمز تجربة مجانية 14 يوم أولاً</span><span data-l="en">Free 14-day trial code first</span></span></label>
+          </fieldset>
           <p class="form-error" id="rqError" hidden><span data-l="ar">فضلاً اكتب الاسم واسم المحل ورقم الجوال.</span><span data-l="en">Please enter your name, shop name and mobile number.</span></p>
           <button class="btn btn-primary" type="submit"><span data-l="ar">جهّز الطلب</span><span data-l="en">Prepare my request</span></button>
         </form>
@@ -602,11 +625,13 @@ footer nav a:hover { color: var(--teal); }
     <div class="faq">
       <details><summary><span data-l="ar">هل ميزان يحتاج إنترنت؟</span><span data-l="en">Does Mizan need internet?</span></summary><p><span data-l="ar">لا للبيع. البيع والطباعة والمخزون والتقارير والمحاسبة كلها تشتغل بدون إنترنت. تحتاج اتصالاً لإرسال الفواتير لـ«فاتورة» في المرحلة الثانية: المبسطة تُرسل تلقائياً أول ما يرجع النت، والفاتورة الضريبية للشركات تحتاج اعتماد الهيئة قبل تسليمها.</span><span data-l="en">Not to sell. Sales, printing, stock, reports and accounting all work offline. You need a connection to send invoices to Fatoora under Phase 2: simplified invoices go out automatically when you're back online, and B2B tax invoices must be cleared before you hand them over.</span></p></details>
       <details><summary><span data-l="ar">هل ميزان معتمد من الهيئة؟</span><span data-l="en">Is Mizan certified by ZATCA?</span></summary><p><span data-l="ar">الهيئة لا تعتمد ولا تصادق على البرامج ولا مزوديها. المطلوب أن يستوفي الحل المتطلبات، وميزان مصمم وفقها ويجتاز فحوصات الامتثال في منصة «فاتورة» أثناء الربط.</span><span data-l="en">ZATCA doesn't certify software or vendors. Your solution must meet the rules; Mizan is built to them and passes the compliance checks Fatoora runs during onboarding.</span></p></details>
-      <details><summary><span data-l="ar">وش يصير إذا انتهت السنة وما جددت؟</span><span data-l="en">What if I don't renew after the year?</span></summary><p><span data-l="ar">البيع يتوقف بعد أسبوع سماح، لكن بياناتك تبقى لك: تقدر تشوف الفواتير وتطبع التقارير وتصدّر كل شيء، والفواتير المعلقة تُرسل للهيئة. التجديد بضغطة، ويوصلك رمز التفعيل على واتساب.</span><span data-l="en">Selling stops after a one-week grace period, but your data stays yours: you can view invoices, print reports and export everything, and pending invoices are still sent to ZATCA. Renewal takes one click; your activation key arrives on WhatsApp.</span></p></details>
+      <details><summary><span data-l="ar">وش يصير إذا انتهت السنة وما جددت؟</span><span data-l="en">What if I don't renew after the year?</span></summary><p><span data-l="ar">البيع يتوقف بعد أسبوع سماح، لكن بياناتك تبقى لك: تقدر تشوف الفواتير وتطبع التقارير وتصدّر كل شيء، والفواتير المعلقة تُرسل للهيئة. للتجديد أرسل طلبك من نموذج «اطلب اشتراكك» أو على واتساب، وبعد الدفع يوصلك رمز تفعيل جديد تكتبه في الإعدادات › الترخيص.</span><span data-l="en">Selling stops after a one-week grace period, but your data stays yours: you can view invoices, print reports and export everything, and pending invoices are still sent to ZATCA. To renew, send a request with the "Request your subscription" form or on WhatsApp; after payment a new activation code arrives that you type in Settings › License.</span></p></details>
       <details><summary><span data-l="ar">لو خرب الجهاز، هل تضيع بياناتي؟</span><span data-l="en">If my PC dies, do I lose my data?</span></summary><p><span data-l="ar">لا. ميزان ياخذ نسخة احتياطية مشفرة تلقائياً كل يوم وعند إغلاق الوردية، على فلاشة أو مجلد تختاره، وتسترجع كل شيء على جهاز جديد من أول شاشة. وحتى لو حذفت البرنامج وأعدت تثبيته، تبقى بياناتك.</span><span data-l="en">No. Mizan backs up automatically every day and at shift close, to a USB drive or folder you choose, and you restore everything on a new PC from the very first screen. Even uninstalling and reinstalling keeps your data.</span></p></details>
       <details><summary><span data-l="ar">هل يطبع عربي صح على الطابعة الحرارية؟</span><span data-l="en">Does Arabic print correctly?</span></summary><p><span data-l="ar">نعم. نطبع الإيصال كصورة، فالخط العربي يطلع متصلاً وواضحاً على طابعات 58 و80 مم.</span><span data-l="en">Yes. Receipts print as images, so Arabic comes out joined and clear on 58 and 80 mm printers.</span></p></details>
       <details><summary><span data-l="ar">وش الأجهزة اللي يشتغل عليها؟</span><span data-l="en">What hardware does it run on?</span></summary><p><span data-l="ar">أي جهاز ويندوز 10 أو 11، مع معظم الطابعات الحرارية وقارئات الباركود ودرج النقود والموازين اللي تطبع ملصق باركود.</span><span data-l="en">Any Windows 10 or 11 PC, with most thermal printers, barcode scanners, cash drawers and label-printing scales.</span></p></details>
-      <details><summary><span data-l="ar">هل أقدر أجرب قبل ما أشتري؟</span><span data-l="en">Can I try before I buy?</span></summary><p><span data-l="ar">أكيد. 14 يوم بكل المميزات وبدون بطاقة، وبعد الشراء تكمل على نفس البيانات.</span><span data-l="en">Yes: 14 days, every feature, no card. After you buy, you keep the same data.</span></p></details>
+      <details><summary><span data-l="ar">هل أقدر أجرب قبل ما أشتري؟</span><span data-l="en">Can I try before I buy?</span></summary><p><span data-l="ar">أكيد. 14 يوم بكل المميزات وبدون بطاقة. وإذا تحتاج وقت أكثر، اطلب رمز تجربة مجانية 14 يوم من نموذج الطلب. وبعد الاشتراك تكمل على نفس البيانات.</span><span data-l="en">Yes: 14 days, every feature, no card. Need more time? Ask for a free 14-day trial code with the request form. After you subscribe, you keep the same data.</span></p></details>
+      <details><summary><span data-l="ar">كيف أشترك وأفعّل البرنامج؟</span><span data-l="en">How do I subscribe and activate?</span></summary><p><span data-l="ar">حمّل ميزان وجرّبه 14 يوم. لما تقرر، أرسل طلبك من نموذج «اطلب اشتراكك» (على واتساب أو الإيميل). نتواصل معك وتدفع لنا مباشرة، ثم نرسل لك «رمز التفعيل» على واتساب أو الإيميل. افتح الإعدادات › الترخيص › «إدخال رمز التفعيل» واكتبه، وتكمل البيع على نفس بياناتك.</span><span data-l="en">Download Mizan and try it for 14 days. When you decide, send your request with the "Request your subscription" form (WhatsApp or email). We contact you and you pay us directly, then we send your activation code by WhatsApp or email. Open Settings › License › "Enter activation code", type it in, and keep selling on the same data.</span></p></details>
+      <details><summary><span data-l="ar">كم سعر الاشتراك؟</span><span data-l="en">How much is the subscription?</span></summary><p><span data-l="ar">ميزان سولو: جهاز واحد، أي نشاط. السعر 1299 ريال بالسنة، ومع عرض الإطلاق لفترة محدودة 999 ريال بالسنة شامل الضريبة (أقل من 84 ريال في الشهر). يشمل البرنامج والتحديثات ودعم واتساب والدليل المصوّر. وكل محل يشترك عن طريقك يضيف لك شهراً مجانياً.</span><span data-l="en">Mizan Solo: one device, any business. The price is SAR 1299 a year; with the limited-time launch offer it is SAR 999 a year incl. VAT (less than SAR 84 a month). It includes the app, updates, WhatsApp support and the illustrated guide. Every shop that subscribes through you adds a free month.</span></p></details>
     </div>
   </div>
 </section>
@@ -616,6 +641,8 @@ footer nav a:hover { color: var(--teal); }
     <div>
       <h2><span data-l="ar">جاهز تبيع بدون قلق؟</span><span data-l="en">Ready to sell without worry?</span></h2>
       <p><span data-l="ar">حمّل ميزان وجرّبه 14 يوم مجاناً، أو كلّمنا على واتساب ونعرض لك البرنامج على نشاطك خلال 15 دقيقة.</span><span data-l="en">Download Mizan and try it free for 14 days, or message us on WhatsApp for a 15-minute demo on your kind of business.</span></p>
+      <p class="hero-offer"><span class="offer-tag"><span data-l="ar">عرض إطلاق لفترة محدودة</span><span data-l="en">Limited-time launch offer</span></span>
+        <s class="num" aria-label="1299">1299</s> <b class="num">999</b> <span><span data-l="ar">ريال / سنة شامل الضريبة</span><span data-l="en">SAR / year incl. VAT</span></span></p>
     </div>
     <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn btn-gold" href="#download"><span data-l="ar">جرّب مجاناً</span><span data-l="en">Start free trial</span></a>
@@ -655,17 +682,10 @@ footer nav a:hover { color: var(--teal); }
   var VENDOR = {
     whatsapp: '966504468501',           // international format without + (business WhatsApp)
     email: 'alhassan.mu@gmail.com',     // where purchase requests go
-    downloadUrl: 'https://github.com/hassma0k/mizan-download/releases/latest/download/MizanPOS-Setup.exe', // public trial installer (always the newest)
-    payUrl: ''                          // payment link (Moyasar / Tap / other) for 599 SAR — leave empty to use the request form
+    downloadUrl: 'https://github.com/hassma0k/mizan-download/releases/latest/download/MizanPOS-Setup.exe' // public trial installer (always the newest)
   };
   // ---------------------------------------------------------------------------------------------
   if (VENDOR.downloadUrl) { document.getElementById('downloadLink').href = VENDOR.downloadUrl; }
-  // Online payment card appears only once a payment link exists (needs a CR / freelance document — see docs/04-PAYMENTS.md).
-  if (VENDOR.payUrl) {
-    var pl = document.getElementById('payLink'); pl.href = VENDOR.payUrl; pl.target = '_blank'; pl.rel = 'noopener';
-    document.getElementById('payCard').hidden = false;
-    document.getElementById('requestStep').textContent = '3';
-  }
   document.getElementById('vendorPhoneText').textContent = '+' + VENDOR.whatsapp;
   document.getElementById('vendorEmailText').textContent = VENDOR.email;
 
@@ -676,17 +696,21 @@ footer nav a:hover { color: var(--teal); }
     var ok = v('rqName') && v('rqShop') && v('rqPhone');
     document.getElementById('rqError').hidden = !!ok;
     if (!ok) { return; }
-    var text = 'طلب اشتراك ميزان سولو (599 ريال/سنة) — Mizan Solo subscription request\n' +
+    var needEl = document.querySelector('input[name="rqNeed"]:checked');
+    var trial = !!needEl && needEl.value === 'trial';
+    var need = trial
+      ? 'رمز تجربة مجانية 14 يوم أولاً / Free 14-day trial code first'
+      : 'اشتراك سنوي 999 ريال شامل الضريبة (عرض الإطلاق بدل 1299) / Annual subscription SAR 999 incl. VAT (launch offer, was 1299)';
+    var text = 'طلب ميزان سولو — Mizan Solo request\n' +
+      'الطلب / Request: ' + need + '\n' +
       'الاسم / Name: ' + v('rqName') + '\n' +
       'المحل / Shop: ' + v('rqShop') + '\n' +
       'الجوال / Mobile: ' + v('rqPhone') + '\n' +
       (v('rqEmail') ? 'الإيميل / Email: ' + v('rqEmail') + '\n' : '') +
-      'النشاط / Business: ' + v('rqType') + '\n' +
-      'الدفع / Payment: ' + v('rqPay') + '\n' +
-      (v('rqCode') ? 'رمز الجهاز / Machine code: ' + v('rqCode') + '\n' : '');
+      'النشاط / Business: ' + v('rqType') + '\n';
     document.getElementById('reqText').textContent = text;
     document.getElementById('reqWa').href = 'https://wa.me/' + VENDOR.whatsapp + '?text=' + encodeURIComponent(text);
-    document.getElementById('reqMail').href = 'mailto:' + VENDOR.email + '?subject=' + encodeURIComponent('Mizan subscription request – ' + v('rqShop')) + '&body=' + encodeURIComponent(text);
+    document.getElementById('reqMail').href = 'mailto:' + VENDOR.email + '?subject=' + encodeURIComponent((trial ? 'Mizan trial code request – ' : 'Mizan subscription request – ') + v('rqShop')) + '&body=' + encodeURIComponent(text);
     document.getElementById('reqOut').hidden = false;
   });
   document.getElementById('reqCopy').addEventListener('click', function () {
