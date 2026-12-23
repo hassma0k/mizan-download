@@ -242,6 +242,10 @@ footer nav a:hover { color: var(--teal); }
   .top .btn-primary { display: none; }
   section.block { padding-block: 52px; }
 }
+.phone-note { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--mint, #E3F1EF); color: #0A3F3C; border: 1px solid rgba(15,94,89,.25); }
+.phone-note b { display: block; font-size: 16px; margin-bottom: 4px; }
+.phone-note p { margin: 0 0 10px; font-size: 14px; }
+.phone-note .ctas { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .receipt { transform: none !important; } }
 </style>
 
@@ -304,6 +308,14 @@ footer nav a:hover { color: var(--teal); }
       <div class="ctas">
         <a class="btn btn-primary" href="#download"><span data-l="ar">جرّب مجاناً 14 يوم</span><span data-l="en">Start your 14-day free trial</span></a>
         <a class="btn btn-ghost" href="#contact"><span data-l="ar">كلّمنا على واتساب</span><span data-l="en">Chat with us on WhatsApp</span></a>
+      </div>
+      <div class="phone-note" id="phoneNote" hidden>
+        <b><span data-l="ar">فاتح من الجوال؟</span><span data-l="en">On your phone?</span></b>
+        <p><span data-l="ar">ميزان يشتغل على جهاز الكاشير (ويندوز). نرسل لك رابط التحميل على واتساب، أو أرسله لجهازك.</span><span data-l="en">Mizan runs on your Windows cashier PC. We'll send you the download link on WhatsApp, or send it to your PC yourself.</span></p>
+        <div class="ctas">
+          <a class="btn btn-primary" id="phoneWa" target="_blank" rel="noopener"><span data-l="ar">أرسل لي الرابط على واتساب</span><span data-l="en">Send me the link on WhatsApp</span></a>
+          <button type="button" class="btn btn-ghost" id="phoneShare"><span data-l="ar">انسخ / شارك الرابط</span><span data-l="en">Copy / share the link</span></button>
+        </div>
       </div>
       <ul class="trust">
         <li><span data-l="ar">يشتغل بدون إنترنت</span><span data-l="en">Works offline</span></li>
@@ -683,6 +695,26 @@ footer nav a:hover { color: var(--teal); }
   };
   // ---------------------------------------------------------------------------------------------
   if (VENDOR.downloadUrl) { document.getElementById('downloadLink').href = VENDOR.downloadUrl; }
+
+  // ---- Phones (e.g. after scanning a poster QR): the app installs on a Windows PC, so offer the link instead of a 97 MB .exe.
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if (isPhone) {
+    var pageUrl = 'https://hassma0k.github.io/mizan-download/';
+    var waText = 'السلام عليكم، أبغى رابط تحميل ميزان (تجربة مجانية 14 يوم) لجهاز الكاشير.\nHi, please send me the Mizan download link (14-day free trial) for my cashier PC.';
+    document.getElementById('phoneNote').hidden = false;
+    document.getElementById('phoneWa').href = 'https://wa.me/' + VENDOR.whatsapp + '?text=' + encodeURIComponent(waText);
+    document.getElementById('downloadLink').href = '#phoneNote';
+    document.getElementById('phoneShare').addEventListener('click', function () {
+      var btn = this;
+      if (navigator.share) {
+        navigator.share({ title: 'Mizan POS', text: 'ميزان — برنامج كاشير لويندوز / Mizan POS for Windows', url: pageUrl }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(pageUrl).then(function () { btn.textContent = root.lang === 'ar' ? 'تم نسخ الرابط ✓' : 'Link copied ✓'; });
+      } else {
+        window.prompt('', pageUrl);
+      }
+    });
+  }
   document.getElementById('vendorPhoneText').textContent = '+' + VENDOR.whatsapp;
   document.getElementById('vendorEmailText').textContent = VENDOR.email;
 
