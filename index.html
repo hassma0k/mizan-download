@@ -562,7 +562,7 @@ footer nav a:hover { color: var(--teal); }
     <ol class="how" aria-label="How subscribing works">
       <li><b><span data-l="ar">اطلب ميزان</span><span data-l="en">Ask for Mizan</span></b><br><span data-l="ar">على واتساب، ونوصله لك أو نركّبه.</span><span data-l="en">on WhatsApp. We send it or install it for you.</span></li>
       <li><b><span data-l="ar">جرّب 14 يوم</span><span data-l="en">Try it 14 days</span></b><br><span data-l="ar">بكل المميزات، مجاناً.</span><span data-l="en">every feature, free.</span></li>
-      <li><b><span data-l="ar">أرسل طلبك</span><span data-l="en">Send your request</span></b><br><span data-l="ar">من النموذج تحت، على واتساب أو الإيميل.</span><span data-l="en">with the form below, by WhatsApp or email.</span></li>
+      <li><b><span data-l="ar">أرسل طلبك</span><span data-l="en">Send your request</span></b><br><span data-l="ar">من النموذج تحت، على واتساب أو بنموذج التواصل.</span><span data-l="en">with the form below, by WhatsApp or our contact form.</span></li>
       <li><b><span data-l="ar">نتواصل معك</span><span data-l="en">We contact you</span></b><br><span data-l="ar">وتدفع لنا مباشرة.</span><span data-l="en">and you pay us directly.</span></li>
       <li><b><span data-l="ar">يوصلك رمز التفعيل</span><span data-l="en">Get your activation code</span></b><br><span data-l="ar">على واتساب أو الإيميل.</span><span data-l="en">by WhatsApp or email.</span></li>
       <li><b><span data-l="ar">اكتب الرمز في البرنامج</span><span data-l="en">Type it in the app</span></b><br><span data-l="ar">الإعدادات › الترخيص › «إدخال رمز التفعيل».</span><span data-l="en">Settings › License › "Enter activation code".</span></li>
@@ -618,10 +618,10 @@ footer nav a:hover { color: var(--teal); }
           <pre id="reqText"></pre>
           <div class="ctas">
             <a class="btn btn-primary" id="reqWa" target="_blank" rel="noopener"><span data-l="ar">إرسال على واتساب</span><span data-l="en">Send on WhatsApp</span></a>
-            <a class="btn btn-ghost" id="reqMail"><span data-l="ar">إرسال بالإيميل</span><span data-l="en">Send by email</span></a>
+            <a class="btn btn-ghost" id="reqMail"><span data-l="ar">إرسال بنموذج التواصل</span><span data-l="en">Send by contact form</span></a>
             <button class="btn btn-ghost" type="button" id="reqCopy"><span data-l="ar">نسخ الطلب</span><span data-l="en">Copy request</span></button>
           </div>
-          <p class="tiny"><span data-l="ar">واتساب:</span><span data-l="en">WhatsApp:</span> <span class="num" id="vendorPhoneText"></span> · <span data-l="ar">الإيميل:</span><span data-l="en">Email:</span> <span class="num" id="vendorEmailText"></span></p>
+          <p class="tiny"><span data-l="ar">واتساب:</span><span data-l="en">WhatsApp:</span> <span class="num" id="vendorPhoneText"></span> · <a href="https://hassma0k.github.io/contact/?app=mizan"><span data-l="ar">نموذج التواصل</span><span data-l="en">Contact form</span></a></p>
         </div>
       </article>
     </div>
@@ -690,7 +690,7 @@ footer nav a:hover { color: var(--teal); }
   // ---- Vendor settings: FILL THESE IN before going live --------------------------------------
   var VENDOR = {
     whatsapp: '966504468501',           // international format without + (business WhatsApp)
-    email: 'alhassan.mu@gmail.com',     // where purchase requests go
+    contact: 'https://hassma0k.github.io/contact/?app=mizan',   // our own form: where requests go when not by WhatsApp
     downloadUrl: '' // empty = the installer is handed over on WhatsApp or a USB drive (owner decision, Dec 2026)
   };
   // ---------------------------------------------------------------------------------------------
@@ -717,7 +717,6 @@ footer nav a:hover { color: var(--teal); }
     });
   }
   document.getElementById('vendorPhoneText').textContent = '+' + VENDOR.whatsapp;
-  document.getElementById('vendorEmailText').textContent = VENDOR.email;
 
   var form = document.getElementById('reqForm');
   form.addEventListener('submit', function (e) {
@@ -740,7 +739,7 @@ footer nav a:hover { color: var(--teal); }
       'النشاط / Business: ' + v('rqType') + '\n';
     document.getElementById('reqText').textContent = text;
     document.getElementById('reqWa').href = 'https://wa.me/' + VENDOR.whatsapp + '?text=' + encodeURIComponent(text);
-    document.getElementById('reqMail').href = 'mailto:' + VENDOR.email + '?subject=' + encodeURIComponent((trial ? 'Mizan trial code request – ' : 'Mizan subscription request – ') + v('rqShop')) + '&body=' + encodeURIComponent(text);
+    document.getElementById('reqMail').href = VENDOR.contact + '&topic=purchase&lang=' + (root.lang === 'en' ? 'en' : 'ar') + '#m=' + encodeURIComponent((trial ? 'Mizan trial code request – ' : 'Mizan subscription request – ') + v('rqShop') + '\n\n' + text);
     document.getElementById('reqOut').hidden = false;
   });
   document.getElementById('reqCopy').addEventListener('click', function () {
