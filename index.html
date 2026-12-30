@@ -1,9 +1,23 @@
 <!doctype html>
+<html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mizan POS</title>
+<title>برنامج كاشير ومحاسبة للمحلات يعمل بدون إنترنت | ميزان Mizan POS</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0F5E59">
+<link rel="canonical" href="https://hassma0k.github.io/mizan-download/">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="برنامج كاشير ومحاسبة لويندوز يعمل بدون إنترنت، ويطبع فواتير ضريبية مبسطة برمز QR، للمغاسل والمطاعم والبقالات والمحلات. اشتراك سنوي واحد بـ799 ريال شامل الضريبة، والتركيب مجاني. جرّب 14 يوم مجاناً.">
+<meta name="description" content="ميزان برنامج كاشير ونقاط بيع ومحاسبة لويندوز: باركود ومخزون وفاتورة ضريبية مبسطة برمز QR وحساب الربح، ويبيع بدون إنترنت. للبقالات والمغاسل والمطاعم والمحلات في السعودية. جرّبه 14 يوم مجاناً.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ميزان Mizan POS">
+<meta property="og:title" content="ميزان: برنامج كاشير يبيع حتى لو فصل النت">
+<meta property="og:description" content="كاشير ومحاسبة لويندوز للمحلات في السعودية. حمّله وجرّبه 14 يوم مجاناً، بدون تسجيل وبدون بطاقة.">
+<meta property="og:url" content="https://hassma0k.github.io/mizan-download/">
+<meta property="og:image" content="https://hassma0k.github.io/mizan-download/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ميزان Mizan POS","alternateName":["برنامج ميزان","Mizan POS"],"applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":["ar","en"],"url":"https://hassma0k.github.io/mizan-download/","image":"https://hassma0k.github.io/mizan-download/img/share.jpg","description":"برنامج كاشير ونقاط بيع ومحاسبة للمحلات في السعودية، يعمل بدون إنترنت ويطبع فاتورة ضريبية مبسطة برمز QR.","offers":{"@type":"Offer","price":"799","priceCurrency":"SAR","description":"اشتراك سنوي شامل ضريبة القيمة المضافة، مع تجربة مجانية 14 يوم"}}</script>
 <link rel="icon" type="image/png" href="img/mizan-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,28 +26,15 @@
 /* Layout concept: a shop counter — hero pairs the promise with a live thermal receipt; sections read like the till's own workflow. */
 :root {
   --teal: #0F5E59; --teal-deep: #0A3F3C; --mint: #E3F1EF; --gold: #F2A900; --gold-soft: #FFF4D6;
-  --ink: #10212B; --slate: #4F5F67; --paper: #F5F8F7; --surface: #FFFFFF; --line: #D6E2DF;
-  --ok: #1E9E5A; --receipt: #FFFFFF; --receipt-ink: #1A1A1A;
+  --ink: #0C1B23; --slate: #37474F; --paper: #F3F8F6; --surface: #FFFFFF; --line: #C6D6D2;
+  --ok: #0B7A3B; --wa: #0B7A3B; color-scheme: only light; --receipt: #FFFFFF; --receipt-ink: #1A1A1A;
   --display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
   --radius: 14px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --teal: #3FB3A8; --teal-deep: #0B2523; --mint: #12302E; --gold: #F5B82E; --gold-soft: #2E2611;
-    --ink: #E6EFED; --slate: #A6B8B4; --paper: #0C1716; --surface: #122221; --line: #22403D;
-    --ok: #3CCB7F; --receipt: #F4F4F1; --receipt-ink: #161616; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --teal: #3FB3A8; --teal-deep: #0B2523; --mint: #12302E; --gold: #F5B82E; --gold-soft: #2E2611;
-  --ink: #E6EFED; --slate: #A6B8B4; --paper: #0C1716; --surface: #122221; --line: #22403D;
-  --ok: #3CCB7F; --receipt: #F4F4F1; --receipt-ink: #161616; color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.7; overflow-x: clip; }
 html[lang="ar"] [data-l="en"], html[lang="en"] [data-l="ar"] { display: none !important; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.25; text-wrap: balance; margin: 0; }
@@ -53,13 +54,13 @@ nav.links a { text-decoration: none; color: var(--slate); font-weight: 500; font
 nav.links a:hover { color: var(--teal); }
 .top .spacer { flex: 1; }
 .lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 600 14px var(--body); cursor: pointer; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: 12px; font: 600 16px var(--body); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: 12px; font: 700 17px var(--body); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, background .15s ease; }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--teal); color: #fff; }
-:root[data-theme="dark"] .btn-primary { color: #04201E; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: #04201E; } }
 .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
 .btn-gold { background: var(--gold); color: #2B1E00; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn svg { width: 22px; height: 22px; flex: none; }
 
 /* Wave 25 banner */
 .wave { background: var(--gold-soft); border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -105,7 +106,7 @@ section.alt .feature { background: var(--paper); }
 .feature .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--mint); color: var(--teal); display: grid; place-items: center; }
 .feature .ico svg { width: 24px; height: 24px; }
 .feature h3 { font-size: 19px; }
-.feature p { color: var(--slate); font-size: 15.5px; }
+.feature p { color: var(--slate); font-size: 16px; }
 
 .sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
 .sector { border-radius: var(--radius); padding: 26px; background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
@@ -131,7 +132,7 @@ section.alt .feature { background: var(--paper); }
 .type .ico { width: 48px; height: 48px; border-radius: 50%; background: var(--mint); color: var(--teal); display: grid; place-items: center; }
 .type .ico svg { width: 24px; height: 24px; }
 .type h3 { font-size: 16px; }
-.type p { font-size: 14px; color: var(--slate); line-height: 1.45; }
+.type p { font-size: 15px; color: var(--slate); line-height: 1.45; }
 .also { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 18px; color: var(--slate); font-size: 15px; }
 .also span.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; color: var(--ink); font-size: 14px; }
 
@@ -141,9 +142,9 @@ section.alt .feature { background: var(--paper); }
 .shot.big { grid-column: span 2; grid-row: span 2; }
 .shot.big img { flex: 1; aspect-ratio: auto; min-height: 0; }
 .shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 692; object-fit: cover; object-position: top; background: #EEF2F1; border-bottom: 1px solid var(--line); }
-.shot figcaption { padding: 12px 16px 14px; font-size: 14.5px; color: var(--slate); line-height: 1.5; }
+.shot figcaption { padding: 12px 16px 14px; font-size: 15.5px; color: var(--slate); line-height: 1.5; }
 .shot figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 16px; font-weight: 600; }
-.gallery-note { margin-top: 14px; font-size: 13.5px; color: var(--slate); }
+.gallery-note { margin-top: 14px; font-size: 15px; color: var(--slate); }
 
 /* Pricing */
 .billing { display: inline-flex; margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
@@ -158,10 +159,10 @@ section.alt .feature { background: var(--paper); }
 .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .price .amt { font: 700 44px var(--display); }
 .price .per { color: var(--slate); }
-.price .was { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #C8423B; color: var(--slate); font: 600 24px var(--display); }
+.price .was { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #B3261E; color: var(--slate); font: 600 24px var(--display); }
 .offer-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold); border-radius: 999px; padding: 3px 12px; font: 700 13px var(--display); }
 .hero-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 18px; font-size: 16px; }
-.hero-offer s { color: var(--slate); text-decoration-color: #C8423B; text-decoration-thickness: 2px; }
+.hero-offer s { color: var(--slate); text-decoration-color: #B3261E; text-decoration-thickness: 2px; }
 .hero-offer b { font: 700 24px var(--display); color: var(--teal); }
 .closing .hero-offer, .closing .hero-offer s { color: #BFD8D4; }
 .closing .hero-offer b { color: var(--gold); }
@@ -206,25 +207,25 @@ footer nav a:hover { color: var(--teal); }
 .buy-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .buy-card .step { position: absolute; top: -14px; inset-inline-start: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 700 15px var(--display); }
 .buy-card h3 { font-size: 20px; }
-.buy-card .tiny { font-size: 13.5px; color: var(--slate); }
+.buy-card .tiny { font-size: 15px; color: var(--slate); }
 .buy-card .lock { margin: 12px 0; padding: 10px 14px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
 .how { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: how; }
 @media (min-width: 720px) { .how { grid-template-columns: repeat(4, 1fr); } }
-.how li { counter-increment: how; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; color: var(--slate); line-height: 1.5; min-width: 0; }
+.how li { counter-increment: how; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 16px; color: var(--slate); line-height: 1.5; min-width: 0; }
 .how li::before { content: counter(how); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 8px; border-radius: 50%; background: var(--teal); color: #fff; font: 700 13px var(--display); }
 .how li b { color: var(--ink); font-family: var(--display); }
-.buy-price s { color: var(--slate); text-decoration-color: #C8423B; text-decoration-thickness: 2px; }
+.buy-price s { color: var(--slate); text-decoration-color: #B3261E; text-decoration-thickness: 2px; }
 .buy-price b { font: 700 26px var(--display); color: var(--teal); }
 .need { border: 0; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
-.need legend { font: 600 13.5px var(--body); color: var(--slate); padding: 0; margin-bottom: 6px; }
+.need legend { font: 600 15px var(--body); color: var(--slate); padding: 0; margin-bottom: 6px; }
 #reqForm .need label.opt { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; cursor: pointer; color: var(--ink); font: 600 15px var(--body); }
 #reqForm .need label.opt:has(input:checked) { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
 .need input { width: 18px; height: 18px; accent-color: var(--teal); flex: none; margin: 0; }
 #reqForm { display: grid; gap: 8px; }
-#reqForm label { font: 600 13.5px var(--body); color: var(--slate); }
-#reqForm input:not([type="radio"]), #reqForm select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 15px var(--body); background: var(--surface); color: var(--ink); }
+#reqForm label { font: 600 15px var(--body); color: var(--slate); }
+#reqForm input:not([type="radio"]), #reqForm select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 16px var(--body); background: var(--surface); color: var(--ink); }
 #reqForm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.form-error { color: #C8423B; font-weight: 600; font-size: 14px; }
+.form-error { color: #B3261E; font-weight: 600; font-size: 14px; }
 #reqForm .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
 @media (max-width: 980px) {
@@ -248,10 +249,36 @@ footer nav a:hover { color: var(--teal); }
   .top .btn-primary { display: none; }
   section.block { padding-block: 52px; }
 }
-.phone-note { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--mint, #E3F1EF); color: #0A3F3C; border: 1px solid rgba(15,94,89,.25); }
-.phone-note b { display: block; font-size: 16px; margin-bottom: 4px; }
-.phone-note p { margin: 0 0 10px; font-size: 14px; }
-.phone-note .ctas { margin-top: 0; }
+.phone-note { margin-top: 24px; padding: 20px 18px; border-radius: 18px; background: var(--teal); color: #fff; }
+.phone-note b { display: block; font: 700 20px/1.4 var(--display); margin-bottom: 6px; }
+.phone-note p { margin: 0 0 14px; font-size: 16px; }
+.phone-note .ctas { margin-top: 0; display: grid; gap: 10px; }
+.phone-note .btn { min-height: 54px; }
+.phone-note .btn-wa { background: #fff; color: #0A3F3C; }
+.is-phone .hero-ctas { display: none; }
+/* Videos */
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); gap: 20px; margin-top: 28px; }
+.video { text-decoration: none; display: block; }
+.video .pic { position: relative; display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--teal); }
+.video img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.video .play { position: absolute; inset: auto 0 14px; margin: auto; width: 60px; height: 60px; border-radius: 50%; background: #fff; color: #0F5E59; display: grid; place-items: center; box-shadow: 0 8px 24px -6px rgba(0,0,0,.5); }
+.video .play svg { width: 28px; height: 28px; }
+.video b { display: block; margin-top: 10px; font: 600 17px/1.5 var(--display); }
+/* Bar at the bottom on phones */
+.quick { display: none; }
+@media (max-width: 640px) {
+  .hero .lead { font-size: 18px; }
+  .videos, .gallery, .sectors { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -16px; padding: 0 16px 10px; -webkit-overflow-scrolling: touch; }
+  .video { flex: 0 0 62%; scroll-snap-align: center; }
+  .shot, .shot.big, .sector { flex: 0 0 86%; scroll-snap-align: center; }
+  .shot.big img { flex: none; }
+  .features { gap: 12px; }
+  .feature { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 4px; padding: 16px; }
+  .feature .ico { grid-row: span 2; }
+  .quick.on { position: fixed; inset: auto 0 0; z-index: 8; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -18px rgba(0,0,0,.5); }
+  .quick .btn { padding-inline: 10px; font-size: 16px; }
+  footer { padding-bottom: 110px; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .receipt { transform: none !important; } }
 </style>
 
@@ -292,10 +319,8 @@ footer nav a:hover { color: var(--teal); }
 
 <div class="wave" id="top">
   <div class="wrap">
-    <b><span data-l="ar">الموجة 25:</span><span data-l="en">Wave 25:</span></b>
-    <span data-l="ar">إذا تجاوزت إيراداتك الخاضعة للضريبة <span class="num">187,500</span> ريال في أي سنة من 2022 إلى 2025، فالهيئة تطلب الربط مع منصة «فاتورة» بحلول <span class="num">1</span> فبراير 2027.</span>
-    <span data-l="en">if your VAT-subject revenue exceeded SAR <span class="num">187,500</span> in any year from 2022 to 2025, ZATCA requires you to integrate with Fatoora by 1 February 2027.</span>
-    <a href="#zatca"><span data-l="ar">وش يعني لمحلك؟ ←</span><span data-l="en">What it means for you →</span></a>
+    <b><span data-l="ar">الموجة 25: الربط مع «فاتورة» بحلول <span class="num">1</span> فبراير 2027.</span><span data-l="en">Wave 25: connect to Fatoora by 1 February 2027.</span></b>
+    <a href="#zatca"><span data-l="ar">هل يشمل محلك؟</span><span data-l="en">Does it apply to my shop?</span></a>
   </div>
 </div>
 
@@ -303,24 +328,24 @@ footer nav a:hover { color: var(--teal); }
   <div class="wrap">
     <div>
       <h1>
-        <span data-l="ar">بِع بدون إنترنت.<br><em>وفواتير ضريبية برمز QR.</em></span>
-        <span data-l="en">Keep selling without internet.<br><em>VAT invoices with a QR code.</em></span>
+        <span data-l="ar">برنامج كاشير لمحلك.<br><em>يبيع حتى لو فصل النت.</em></span>
+        <span data-l="en">Cashier software for your shop.<br><em>Sells even when the internet is down.</em></span>
       </h1>
       <p class="lead">
-        <span data-l="ar">ميزان برنامج كاشير ومحاسبة لويندوز للبقالات والمغاسل والمطاعم والمحلات في السعودية. يطبع فواتير ضريبية مبسطة برمز QR بخط عربي واضح، ويحمي درجك من الضياع. اشتراك سنوي واحد يشمل البرنامج والتحديثات والدعم ودليل الاستخدام.</span>
-        <span data-l="en">Mizan is a Windows POS and accounting app built for Saudi groceries, laundries, restaurants and shops. It prints clear Arabic simplified tax invoices with a QR code and keeps your cash drawer honest. One yearly plan covers the app, updates, support and the user guide.</span>
+        <span data-l="ar">باركود، ومخزون، وفاتورة ضريبية برمز QR، وحساب ربحك. كلها في برنامج واحد على كمبيوتر المحل.</span>
+        <span data-l="en">Barcodes, stock, VAT invoices with a QR code, and your real profit. All in one program on your shop's Windows PC.</span>
       </p>
       <p class="hero-offer"><b class="num">799</b> <span><span data-l="ar">ريال / سنة شامل الضريبة</span><span data-l="en">SAR / year incl. VAT</span></span> <span class="offer-tag"><span data-l="ar">التركيب مجاني</span><span data-l="en">Free installation</span></span></p>
-      <div class="ctas">
+      <div class="ctas hero-ctas">
         <a class="btn btn-primary js-trial" href="#download"><span data-l="ar">حمّل التجربة المجانية 14 يوم</span><span data-l="en">Download the 14-day free trial</span></a>
-        <a class="btn btn-ghost" href="https://wa.me/966504468501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D9%85%D9%8A%D8%B2%D8%A7%D9%86%20%28799%20%D8%B1%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D9%84%D8%B3%D9%86%D8%A9%29%20%D8%A3%D9%88%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84.%0AHi%2C%20I%20want%20to%20subscribe%20to%20Mizan%20%28SAR%20799%20a%20year%29%20or%20I%20have%20a%20question." target="_blank" rel="noopener"><span data-l="ar">كلّمنا على واتساب</span><span data-l="en">Chat with us on WhatsApp</span></a>
+        <a class="btn btn-wa" href="https://wa.me/966504468501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D9%85%D9%8A%D8%B2%D8%A7%D9%86%20%28799%20%D8%B1%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D9%84%D8%B3%D9%86%D8%A9%29%20%D8%A3%D9%88%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84.%0AHi%2C%20I%20want%20to%20subscribe%20to%20Mizan%20%28SAR%20799%20a%20year%29%20or%20I%20have%20a%20question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg><span data-l="ar">كلّمنا على واتساب</span><span data-l="en">Chat with us on WhatsApp</span></a>
       </div>
       <div class="phone-note" id="phoneNote" hidden>
-        <b><span data-l="ar">فاتح من الجوال؟</span><span data-l="en">On your phone?</span></b>
-        <p><span data-l="ar">ميزان يشتغل على جهاز الكاشير (ويندوز). أرسل الرابط لجهازك وحمّل التجربة من هناك، أو راسلنا على واتساب ونركّبه لك.</span><span data-l="en">Mizan runs on your Windows cashier PC. Send this link to that PC and download the trial there, or message us on WhatsApp and we install it for you.</span></p>
+        <b><span data-l="ar">ميزان يشتغل على كمبيوتر المحل</span><span data-l="en">Mizan runs on your shop PC</span></b>
+        <p><span data-l="ar">أرسل الرابط لنفسك، وافتحه من كمبيوتر المحل (ويندوز)، وجرّبه 14 يوم مجاناً.</span><span data-l="en">Send yourself the link, open it on your shop PC (Windows), and try it free for 14 days.</span></p>
         <div class="ctas">
-          <button type="button" class="btn btn-primary" id="phoneShare"><span data-l="ar">أرسل الرابط لجهاز الكاشير</span><span data-l="en">Send the link to my PC</span></button>
-          <a class="btn btn-ghost" id="phoneWa" href="https://wa.me/966504468501" target="_blank" rel="noopener"><span data-l="ar">ساعدوني في التركيب</span><span data-l="en">Help me install it</span></a>
+          <button type="button" class="btn btn-gold" id="phoneShare"><span data-l="ar">أرسل الرابط لجهاز الكاشير</span><span data-l="en">Send the link to my PC</span></button>
+          <a class="btn btn-wa" id="phoneWa" href="https://wa.me/966504468501" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg><span data-l="ar">ركّبوه لي (مجاناً)</span><span data-l="en">Install it for me (free)</span></a>
         </div>
       </div>
       <ul class="trust">
@@ -355,6 +380,18 @@ footer nav a:hover { color: var(--teal); }
         <div class="foot">شكراً لزيارتكم · Thank you</div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="videos">
+  <div class="wrap">
+    <h2><span data-l="ar">شوف الفكرة في أقل من 30 ثانية.</span><span data-l="en">See the idea in under 30 seconds.</span></h2>
+    <div class="videos">
+      <a class="video" href="https://www.youtube.com/shorts/KuRzMRCRafU" target="_blank" rel="noopener"><span class="pic"><img src="img/yt-1.webp" width="360" height="640" loading="lazy" alt="النت فصل والزبون واقف"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><b><span data-l="ar">النت فصل والزبون واقف</span><span data-l="en">Internet down, customer waiting</span></b></a>
+      <a class="video" href="https://www.youtube.com/shorts/IKcW3uw-pS4" target="_blank" rel="noopener"><span class="pic"><img src="img/yt-2.webp" width="360" height="640" loading="lazy" alt="الدرج ناقص 50 ريال.. مين السبب؟"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><b><span data-l="ar">الدرج ناقص 50 ريال.. مين السبب؟</span><span data-l="en">The drawer is 50 riyals short</span></b></a>
+      <a class="video" href="https://www.youtube.com/shorts/S18r4QrYpDc" target="_blank" rel="noopener"><span class="pic"><img src="img/yt-3.webp" width="360" height="640" loading="lazy" alt="بعت بـ2,000.. كم ربحت؟"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><b><span data-l="ar">بعت بـ2,000.. كم ربحت؟</span><span data-l="en">You sold 2,000. What did you earn?</span></b></a>
+    </div>
+    <p class="intro"><a href="https://www.youtube.com/@mizanposksa" target="_blank" rel="noopener"><span data-l="ar">كل الفيديوهات على قناة ميزان في يوتيوب</span><span data-l="en">All videos on the Mizan YouTube channel</span></a></p>
   </div>
 </section>
 
@@ -500,33 +537,6 @@ footer nav a:hover { color: var(--teal); }
   </div>
 </section>
 
-<section class="block alt" id="zatca">
-  <div class="wrap">
-    <div class="eyebrow"><span data-l="ar">الفوترة الإلكترونية · فاتورة</span><span data-l="en">ZATCA e-invoicing · Fatoora</span></div>
-    <h2><span data-l="ar">الفوترة الإلكترونية بكلام واضح وبدون مبالغة.</span><span data-l="en">E-invoicing, explained plainly.</span></h2>
-    <div class="zatca">
-      <ol>
-        <li><b><span data-l="ar">المرحلة الأولى: الإصدار</span><span data-l="en">Phase 1: Generation</span></b><span data-l="ar">فواتير ضريبية ومبسطة مع رمز QR والحقول المطلوبة.</span><span data-l="en">Standard and simplified tax invoices with QR code and required fields.</span></li>
-        <li><b><span data-l="ar">المرحلة الثانية: الربط والتكامل</span><span data-l="en">Phase 2: Integration</span></b><span data-l="ar">ميزان مبني على مواصفات الهيئة المنشورة. كلّمنا قبل موعد ربط محلك، ونختبر الربط معك قبل ما تعتمد عليه.</span><span data-l="en">Mizan is built to ZATCA's published specifications. Talk to us before your shop's integration date, and we test the connection with you before you rely on it.</span></li>
-        <li><b><span data-l="ar">إشعارات الدائن والمدين</span><span data-l="en">Credit &amp; debit notes</span></b><span data-l="ar">للمرتجعات والتعديلات، مرتبطة بالفاتورة الأصلية مع ذكر السبب.</span><span data-l="en">For returns and adjustments, linked to the original invoice with a reason.</span></li>
-        <li><b><span data-l="ar">كيف يتم الربط؟</span><span data-l="en">How onboarding works</span></b><span data-l="ar">تستخرج رمز OTP من بوابة «فاتورة» وتكتبه في ميزان، ونسوي الربط وفحوصات المنصة معك عن بُعد.</span><span data-l="en">Get an OTP from the Fatoora portal and type it in Mizan. We go through the connection and the portal's checks with you remotely.</span></li>
-      </ol>
-      <div class="qr-tags">
-        <h3><span data-l="ar">ما يحمله رمز QR في الفاتورة المبسطة</span><span data-l="en">What the simplified-invoice QR carries</span></h3>
-        <table>
-          <tr><td class="n">1</td><td><span data-l="ar">اسم البائع</span><span data-l="en">Seller name</span></td></tr>
-          <tr><td class="n">2</td><td><span data-l="ar">الرقم الضريبي</span><span data-l="en">VAT number</span></td></tr>
-          <tr><td class="n">3</td><td><span data-l="ar">تاريخ ووقت الفاتورة</span><span data-l="en">Invoice timestamp</span></td></tr>
-          <tr><td class="n">4</td><td><span data-l="ar">الإجمالي شامل الضريبة</span><span data-l="en">Total incl. VAT</span></td></tr>
-          <tr><td class="n">5</td><td><span data-l="ar">مبلغ الضريبة</span><span data-l="en">VAT amount</span></td></tr>
-          <tr><td class="n">6–9</td><td><span data-l="ar">بصمة الفاتورة والتوقيع والمفتاح العام وختم الهيئة (المرحلة الثانية)</span><span data-l="en">Hash, signature, public key and ZATCA stamp (Phase 2)</span></td></tr>
-        </table>
-        <p class="note"><span data-l="ar">للأمانة: الهيئة لا تعتمد ولا تصادق على مزودي البرامج. المطلوب أن يستوفي الحل متطلباتها، والذي يؤكد ذلك هو فحوصات منصة «فاتورة» نفسها أثناء ربط محلك.</span><span data-l="en">Honest note: ZATCA doesn't certify or approve software vendors. Your solution must meet its requirements, and what confirms that is the check Fatoora itself runs while your shop is being connected.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="block" id="pricing">
   <div class="wrap">
     <div class="eyebrow"><span data-l="ar">الأسعار</span><span data-l="en">Pricing</span></div>
@@ -633,6 +643,34 @@ footer nav a:hover { color: var(--teal); }
   </div>
 </section>
 
+<section class="block" id="zatca">
+  <div class="wrap">
+    <div class="eyebrow"><span data-l="ar">الفوترة الإلكترونية · فاتورة</span><span data-l="en">ZATCA e-invoicing · Fatoora</span></div>
+    <h2><span data-l="ar">الفوترة الإلكترونية بكلام واضح وبدون مبالغة.</span><span data-l="en">E-invoicing, explained plainly.</span></h2>
+    <p class="note"><b><span data-l="ar">الموجة 25:</span><span data-l="en">Wave 25:</span></b> <span data-l="ar">إذا تجاوزت إيراداتك الخاضعة للضريبة <span class="num">187,500</span> ريال في أي سنة من 2022 إلى 2025، فالهيئة تطلب الربط مع منصة «فاتورة» بحلول <span class="num">1</span> فبراير 2027.</span><span data-l="en">if your VAT-subject revenue exceeded SAR <span class="num">187,500</span> in any year from 2022 to 2025, ZATCA requires you to integrate with Fatoora by 1 February 2027.</span></p>
+    <div class="zatca">
+      <ol>
+        <li><b><span data-l="ar">المرحلة الأولى: الإصدار</span><span data-l="en">Phase 1: Generation</span></b><span data-l="ar">فواتير ضريبية ومبسطة مع رمز QR والحقول المطلوبة.</span><span data-l="en">Standard and simplified tax invoices with QR code and required fields.</span></li>
+        <li><b><span data-l="ar">المرحلة الثانية: الربط والتكامل</span><span data-l="en">Phase 2: Integration</span></b><span data-l="ar">ميزان مبني على مواصفات الهيئة المنشورة. كلّمنا قبل موعد ربط محلك، ونختبر الربط معك قبل ما تعتمد عليه.</span><span data-l="en">Mizan is built to ZATCA's published specifications. Talk to us before your shop's integration date, and we test the connection with you before you rely on it.</span></li>
+        <li><b><span data-l="ar">إشعارات الدائن والمدين</span><span data-l="en">Credit &amp; debit notes</span></b><span data-l="ar">للمرتجعات والتعديلات، مرتبطة بالفاتورة الأصلية مع ذكر السبب.</span><span data-l="en">For returns and adjustments, linked to the original invoice with a reason.</span></li>
+        <li><b><span data-l="ar">كيف يتم الربط؟</span><span data-l="en">How onboarding works</span></b><span data-l="ar">تستخرج رمز OTP من بوابة «فاتورة» وتكتبه في ميزان، ونسوي الربط وفحوصات المنصة معك عن بُعد.</span><span data-l="en">Get an OTP from the Fatoora portal and type it in Mizan. We go through the connection and the portal's checks with you remotely.</span></li>
+      </ol>
+      <div class="qr-tags">
+        <h3><span data-l="ar">ما يحمله رمز QR في الفاتورة المبسطة</span><span data-l="en">What the simplified-invoice QR carries</span></h3>
+        <table>
+          <tr><td class="n">1</td><td><span data-l="ar">اسم البائع</span><span data-l="en">Seller name</span></td></tr>
+          <tr><td class="n">2</td><td><span data-l="ar">الرقم الضريبي</span><span data-l="en">VAT number</span></td></tr>
+          <tr><td class="n">3</td><td><span data-l="ar">تاريخ ووقت الفاتورة</span><span data-l="en">Invoice timestamp</span></td></tr>
+          <tr><td class="n">4</td><td><span data-l="ar">الإجمالي شامل الضريبة</span><span data-l="en">Total incl. VAT</span></td></tr>
+          <tr><td class="n">5</td><td><span data-l="ar">مبلغ الضريبة</span><span data-l="en">VAT amount</span></td></tr>
+          <tr><td class="n">6–9</td><td><span data-l="ar">بصمة الفاتورة والتوقيع والمفتاح العام وختم الهيئة (المرحلة الثانية)</span><span data-l="en">Hash, signature, public key and ZATCA stamp (Phase 2)</span></td></tr>
+        </table>
+        <p class="note"><span data-l="ar">للأمانة: الهيئة لا تعتمد ولا تصادق على مزودي البرامج. المطلوب أن يستوفي الحل متطلباتها، والذي يؤكد ذلك هو فحوصات منصة «فاتورة» نفسها أثناء ربط محلك.</span><span data-l="en">Honest note: ZATCA doesn't certify or approve software vendors. Your solution must meet its requirements, and what confirms that is the check Fatoora itself runs while your shop is being connected.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block alt" id="faq">
   <div class="wrap">
     <div class="eyebrow"><span data-l="ar">الأسئلة الشائعة</span><span data-l="en">FAQ</span></div>
@@ -660,7 +698,7 @@ footer nav a:hover { color: var(--teal); }
     </div>
     <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn btn-gold js-trial" href="#download"><span data-l="ar">حمّل التجربة المجانية</span><span data-l="en">Download the free trial</span></a>
-      <a class="btn btn-ghost" href="https://wa.me/966504468501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D9%85%D9%8A%D8%B2%D8%A7%D9%86%20%28799%20%D8%B1%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D9%84%D8%B3%D9%86%D8%A9%29%20%D8%A3%D9%88%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84.%0AHi%2C%20I%20want%20to%20subscribe%20to%20Mizan%20%28SAR%20799%20a%20year%29%20or%20I%20have%20a%20question." target="_blank" rel="noopener"><span data-l="ar">واتساب: </span><span data-l="en">WhatsApp: </span><span class="num">+966 50 446 8501</span></a>
+      <a class="btn btn-wa" href="https://wa.me/966504468501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D9%85%D9%8A%D8%B2%D8%A7%D9%86%20%28799%20%D8%B1%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D9%84%D8%B3%D9%86%D8%A9%29%20%D8%A3%D9%88%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84.%0AHi%2C%20I%20want%20to%20subscribe%20to%20Mizan%20%28SAR%20799%20a%20year%29%20or%20I%20have%20a%20question." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg><span data-l="ar">واتساب: </span><span data-l="en">WhatsApp: </span><span class="num">+966 50 446 8501</span></a>
     </div>
     <div class="qr-mini"><img src="img/qr-whatsapp.png" width="112" height="112" loading="lazy" alt="WhatsApp QR"><span><span data-l="ar">من الكمبيوتر؟ امسح الرمز بجوالك وكلّمنا على واتساب.</span><span data-l="en">On a computer? Scan with your phone to chat on WhatsApp.</span></span></div>
   </div>
@@ -679,6 +717,11 @@ footer nav a:hover { color: var(--teal); }
     <div>© 2026 Mizan</div>
   </div>
 </footer>
+
+<div class="quick" id="quick">
+  <a class="btn btn-primary js-trial" href="#download"><span data-l="ar">حمّل التجربة</span><span data-l="en">Free trial</span></a>
+  <a class="btn btn-wa" id="quickWa" href="https://wa.me/966504468501" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200s.2-1.100.2-1.200-.2-.2-.5-.3z"/></svg><span data-l="ar">واتساب</span><span data-l="en">WhatsApp</span></a>
+</div>
 
 <script>
 (function () {
@@ -706,20 +749,26 @@ footer nav a:hover { color: var(--teal); }
 
   // ---- Phones (e.g. after scanning a poster QR): the app installs on a Windows PC, so offer the link instead of the .exe.
   var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  document.getElementById('quickWa').href = document.getElementById('helpWa').href;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { document.getElementById('quick').classList.toggle('on', !en[0].isIntersecting); }).observe(document.querySelector('.hero'));
+  }
   if (isPhone) {
+    root.classList.add('is-phone');
     var pageUrl = 'https://hassma0k.github.io/mizan-download/';
     document.getElementById('phoneNote').hidden = false;
     document.getElementById('phoneWa').href = 'https://wa.me/' + VENDOR.whatsapp + '?text=' + encodeURIComponent(helpText);
     // Nothing to install on a phone: every trial button sends the page to the shop PC. The small one in the header explains first.
     var sendLabel = '<span data-l="ar">أرسل الرابط لجهاز الكاشير</span><span data-l="en">Send the link to my PC</span>';
+    var shortLabel = '<span data-l="ar">أرسل الرابط لجهازي</span><span data-l="en">Send me the link</span>';
     var copiedLabel = '<span data-l="ar">تم نسخ الرابط ✓</span><span data-l="en">Link copied ✓</span>';
     var share = function (e) {
       e.preventDefault();
-      var btn = this;
+      var btn = this, old = btn.innerHTML;
       if (navigator.share) {
         navigator.share({ title: 'Mizan POS', text: 'ميزان — برنامج كاشير لويندوز / Mizan POS for Windows', url: pageUrl }).catch(function () {});
       } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(pageUrl).then(function () { btn.innerHTML = copiedLabel; setTimeout(function () { btn.innerHTML = sendLabel; }, 4000); }, function () { window.prompt('', pageUrl); });
+        navigator.clipboard.writeText(pageUrl).then(function () { btn.innerHTML = copiedLabel; setTimeout(function () { btn.innerHTML = old; }, 4000); }, function () { window.prompt('', pageUrl); });
       } else {
         window.prompt('', pageUrl);
       }
@@ -727,7 +776,7 @@ footer nav a:hover { color: var(--teal); }
     trialButtons.forEach(function (b) {
       b.href = '#phoneNote';
       if (b.closest('header')) { return; }
-      b.innerHTML = sendLabel;
+      b.innerHTML = b.closest('.quick') ? shortLabel : sendLabel;
       b.addEventListener('click', share);
     });
     document.getElementById('phoneShare').addEventListener('click', share);
