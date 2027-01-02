@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html data-fixed="ar" lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>برنامج كاشير للكمبيوتر يعمل بدون نت، بفاتورة QR | ميزان</title>
-<meta name="color-scheme" content="only light">
+<script data-go>/* old ?lang=en links */if(/[?&](lang|l)=en\b/.test(location.search))location.replace("en/"+location.search+location.hash)</script>
+<title>برنامج كاشير للكمبيوتر يعمل بدون نت، بفاتورة QR | ميزان</title><!--hx:css--><link rel="stylesheet" href="/menu.css?v=1"><!--/hx:css--><meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0F5E59">
 <link rel="canonical" href="https://hassma0k.github.io/mizan-download/">
+<link rel="alternate" hreflang="ar" href="https://hassma0k.github.io/mizan-download/">
+<link rel="alternate" hreflang="en" href="https://hassma0k.github.io/mizan-download/en/">
+<link rel="alternate" hreflang="x-default" href="https://hassma0k.github.io/mizan-download/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="ميزان برنامج كاشير ومحاسبة لويندوز: يبيع بدون نت، باركود ومخزون وفاتورة ضريبية برمز QR. 799 ريالًا في السنة، والتركيب مجاني. جرّبه 14 يومًا.">
 <meta property="og:type" content="website">
@@ -315,12 +318,10 @@ footer nav.guides a { text-decoration: underline; }
       <a href="#faq"><span data-l="ar">الأسئلة</span><span data-l="en">FAQ</span></a>
     </nav>
     <span class="spacer"></span>
-    <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span data-l="ar">English</span><span data-l="en">العربية</span></button>
+    <a class="lang" data-langlink href="en/" hreflang="en" lang="en">English</a><button type="button" id="langBtn" hidden></button>
     <a class="btn btn-primary js-trial" href="#download"><span data-l="ar">جرّب مجاناً</span><span data-l="en">Free trial</span></a>
   </div>
-</header>
-
-<div class="wave" id="top">
+</header><!--hx:top--><nav class="hx hx-mizan-download" aria-label="الصفحات"><ul><li><a href="/mizan-download/" aria-current="page">الرئيسية</a></li><li><a href="/mizan-download/grocery/">للبقالات</a></li><li><a href="/mizan-download/laundry/">للمغاسل</a></li><li><a href="/mizan-download/clothes/">لمحلات الملابس</a></li><li><a href="/mizan-download/wave-25/">الفوترة: الموجة 25</a></li></ul></nav><!--/hx:top--><div class="wave" id="top">
   <div class="wrap">
     <b><span data-l="ar">الموجة 25: الربط مع «فاتورة» بحلول <span class="num">1</span> فبراير 2027.</span><span data-l="en">Wave 25: connect to Fatoora by 1 February 2027.</span></b>
     <a href="#zatca"><span data-l="ar">هل يشمل محلك؟</span><span data-l="en">Does it apply to my shop?</span></a>
@@ -741,7 +742,7 @@ footer nav.guides a { text-decoration: underline; }
   }
   var saved = null;
   try { saved = localStorage.getItem('mizan-lang'); } catch (e) {}
-  setLang(saved === 'en' ? 'en' : 'ar');
+  setLang(document.documentElement.getAttribute('data-fixed') || 'ar');
   document.getElementById('langBtn').addEventListener('click', function () { setLang(root.lang === 'ar' ? 'en' : 'ar'); });
 
   // ---- Vendor settings: FILL THESE IN before going live --------------------------------------
